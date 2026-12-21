@@ -6,7 +6,7 @@ import curriculum from '../data/curriculum.json';
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
 export const DEFAULT_CONFIG = {
-  adminPin: 'greenstone',
+  adminPin: 'MORESUBS911',
   passMark: curriculum.passMark,
   questionsPerQuiz: curriculum.questionsPerQuiz,
   unlockAll: false,
@@ -64,7 +64,7 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     storage.load().then((s) => {
       const base = initialState();
-      const merged = s ? { ...base, ...s, invites: { ...(s.invites || {}) }, config: { ...base.config, ...s.config, inviteCodes: { ...base.config.inviteCodes, ...(s.config?.inviteCodes || {}) }, ai: { ...base.config.ai, ...(s.config?.ai || {}) } }, video: { ...base.video, ...s.video } } : base;
+      const merged = s ? { ...base, ...s, invites: { ...(s.invites || {}) }, config: { ...base.config, ...s.config, adminPin: s.config?.adminPin === 'greenstone' ? DEFAULT_CONFIG.adminPin : (s.config?.adminPin || DEFAULT_CONFIG.adminPin), inviteCodes: { ...base.config.inviteCodes, ...(s.config?.inviteCodes || {}) }, ai: { ...base.config.ai, ...(s.config?.ai || {}) } }, video: { ...base.video, ...s.video } } : base;
       setState(merged);
       loaded.current = true;
     });

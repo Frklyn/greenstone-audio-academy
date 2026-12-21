@@ -31,7 +31,7 @@ npm run preview
 
 ## Accessing the Admin Dashboard
 1. On the login screen, switch to the **Admin** tab.
-2. Default Admin PIN: `greenstone` (can be changed under **Admin → AI & Quiz Settings**).
+2. Enter your configured Admin Password (can be changed anytime under **Admin → AI & Quiz Settings**).
 3. Inside Admin you can:
    - **Analytics & Heatmap:** View volunteer progress, module mastery heatmap, average mastery chart, per-question failure rates with recommended modules, and export CSV.
    - **Equipment Profiles:** Create, clone, edit, or upload updated JSON channel lists / patch sheets, configure the drummer's IEM bus, and inspect automated data-conflict warnings.

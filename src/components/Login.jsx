@@ -80,9 +80,8 @@ export default function Login() {
               </div>
             ) : (
               <div>
-                <label className="label">Admin PIN</label>
-                <input className="input" type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="••••••" />
-                <p className="mt-2 text-xs text-neutral-500">Default MVP PIN: <code className="border border-white/15 bg-black px-1.5 py-0.5 text-white">greenstone</code></p>
+                <label className="label">Admin Password</label>
+                <input className="input" type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Enter admin password" />
               </div>
             )}
           </div>
