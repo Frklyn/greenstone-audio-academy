@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { BarChart3, Boxes, Settings, Download, Trash2, AlertTriangle } from 'lucide-react';
+import { BarChart3, Boxes, Settings, Download, Trash2, AlertTriangle, Users } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { useStore } from '../../lib/store';
 import { toCSV, downloadText } from '../../lib/csv';
 import { Badge, Empty, Tabs, pctColor } from '../ui';
 import ProfileEditor from './ProfileEditor';
 import SettingsPanel from './SettingsPanel';
+import UserManagement from './UserManagement';
 
 export default function AdminDashboard() {
   const store = useStore();
@@ -78,6 +79,7 @@ export default function AdminDashboard() {
         onChange={setTab}
         tabs={[
           { id: 'overview', label: 'Analytics & Heatmap', icon: BarChart3 },
+          { id: 'users', label: 'Users, Logins & Access', icon: Users },
           { id: 'profiles', label: 'Equipment Profiles', icon: Boxes },
           { id: 'settings', label: 'AI & Quiz Settings', icon: Settings },
         ]}
@@ -230,6 +232,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      {tab === 'users' && <UserManagement />}
       {tab === 'profiles' && <ProfileEditor />}
       {tab === 'settings' && <SettingsPanel />}
     </div>

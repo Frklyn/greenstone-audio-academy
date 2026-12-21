@@ -46,7 +46,9 @@ function initialState() {
     defaultProfileId: GREENSTONE_PROFILE_ID,
     activeProfileByUser: {},
     attempts: [],
+    loginLog: [], // { id, userId, name, email, role, at }
     invites: {}, // `${userId}|${moduleId}` -> true
+    moduleOverrides: {}, // `${userId}|${moduleId}` -> true (or `${userId}|*` -> true)
     lessonViews: {}, // `${userId}|${profileId}|${lessonId}` -> iso
     exercises: {}, // `${userId}|${profileId}|${exerciseId}` -> { at, score }
     ruleAcks: {}, // `${userId}|${ruleId}` -> iso
@@ -64,7 +66,7 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     storage.load().then((s) => {
       const base = initialState();
-      const merged = s ? { ...base, ...s, invites: { ...(s.invites || {}) }, config: { ...base.config, ...s.config, adminPin: s.config?.adminPin === 'greenstone' ? DEFAULT_CONFIG.adminPin : (s.config?.adminPin || DEFAULT_CONFIG.adminPin), inviteCodes: { ...base.config.inviteCodes, ...(s.config?.inviteCodes || {}) }, ai: { ...base.config.ai, ...(s.config?.ai || {}) } }, video: { ...base.video, ...s.video } } : base;
+      const merged = s ? { ...base, ...s, loginLog: s.loginLog || [], invites: { ...(s.invites || {}) }, moduleOverrides: { ...(s.moduleOverrides || {}) }, config: { ...base.config, ...s.config, adminPin: s.config?.adminPin === 'greenstone' ? DEFAULT_CONFIG.adminPin : (s.config?.adminPin || DEFAULT_CONFIG.adminPin), inviteCodes: { ...base.config.inviteCodes, ...(s.config?.inviteCodes || {}) }, ai: { ...base.config.ai, ...(s.config?.ai || {}) } }, video: { ...base.video, ...s.video } } : base;
       setState(merged);
       loaded.current = true;
     });
@@ -91,14 +93,18 @@ export function StoreProvider({ children }) {
     const passed = (userId, profileId, moduleId) => (bestPct(userId, profileId, moduleId) ?? 0) >= state.config.passMark;
 
     const modules = [...curriculum.modules].sort((a, b) => a.order - b.order);
+    const hasOverride = (userId, moduleId) =>
+      !!state.moduleOverrides?.[k(userId, moduleId)] || !!state.moduleOverrides?.[k(userId, '*')];
     const hasInvite = (userId, moduleId) => {
       if (session?.role === 'admin') return true;
-      return !!state.invites?.[k(userId, moduleId)];
+      return !!state.invites?.[k(userId, moduleId)] || hasOverride(userId, moduleId);
     };
     const isUnlocked = (userId, profileId, moduleId) => {
       const mod = modules.find((m) => m.id === moduleId);
       if (!mod) return false;
-      if (session?.role === 'admin') return true;
+      const targetUser = state.users.find((u) => u.id === userId);
+      if (session?.role === 'admin' || targetUser?.isAdmin) return true;
+      if (hasOverride(userId, moduleId)) return true;
       if (mod.inviteOnly) return hasInvite(userId, moduleId);
       if (mod.optional) return true;
       if (state.config.unlockAll) return true;
@@ -139,7 +145,7 @@ export function StoreProvider({ children }) {
 
     return {
       state, user, session, profile, modules, curriculum,
-      attemptsFor, bestPct, passed, hasInvite, isUnlocked, remedialPending, missedIds, seenIds, weakTags,
+      attemptsFor, bestPct, passed, hasInvite, hasOverride, isUnlocked, remedialPending, missedIds, seenIds, weakTags,
       redeemInvite(moduleId, code) {
         if (!user) return false;
         const expected = (state.config.inviteCodes?.[moduleId] || '').trim().toUpperCase();
@@ -156,20 +162,56 @@ export function StoreProvider({ children }) {
           return { invites };
         });
       },
+      toggleModuleOverride(userId, moduleId) {
+        update((s) => {
+          const moduleOverrides = { ...(s.moduleOverrides || {}) };
+          const key = k(userId, moduleId);
+          if (moduleOverrides[key]) delete moduleOverrides[key];
+          else moduleOverrides[key] = true;
+          return { moduleOverrides };
+        });
+      },
+      toggleUserAdmin(userId) {
+        update((s) => ({
+          users: s.users.map((u) => (u.id === userId && u.id !== 'admin' ? { ...u, isAdmin: !u.isAdmin } : u)),
+        }));
+      },
+      addAdminUser(name, email) {
+        const em = email.trim().toLowerCase();
+        if (!em) return;
+        const now = new Date().toISOString();
+        update((s) => {
+          const exists = s.users.find((x) => x.email === em);
+          const users = exists
+            ? s.users.map((x) => (x.email === em ? { ...x, name: name.trim() || x.name, isAdmin: true } : x))
+            : [...s.users, { id: uid(), name: name.trim() || em.split('@')[0], email: em, isAdmin: true, createdAt: now, lastLogin: null, loginCount: 0 }];
+          return { users };
+        });
+      },
       login(name, email) {
         const em = email.trim().toLowerCase();
+        const now = new Date().toISOString();
         update((s) => {
           let u = s.users.find((x) => x.email === em);
-          const users = u ? s.users.map((x) => (x.email === em ? { ...x, name: name.trim() || x.name, lastLogin: new Date().toISOString() } : x)) : [...s.users, (u = { id: uid(), name: name.trim(), email: em, createdAt: new Date().toISOString(), lastLogin: new Date().toISOString() })];
-          return { users, session: { userId: u.id, role: 'volunteer' } };
+          const users = u
+            ? s.users.map((x) => (x.email === em ? { ...x, name: name.trim() || x.name, lastLogin: now, loginCount: (x.loginCount || 0) + 1 } : x))
+            : [...s.users, (u = { id: uid(), name: name.trim(), email: em, isAdmin: false, createdAt: now, lastLogin: now, loginCount: 1 })];
+          const updatedUser = users.find((x) => x.email === em) || u;
+          const role = updatedUser.isAdmin ? 'admin' : 'volunteer';
+          const loginLog = [{ id: uid(), userId: updatedUser.id, name: updatedUser.name, email: updatedUser.email, role, at: now }, ...(s.loginLog || [])].slice(0, 100);
+          return { users, loginLog, session: { userId: updatedUser.id, role } };
         });
       },
       adminLogin(pin) {
         if (pin !== state.config.adminPin) return false;
+        const now = new Date().toISOString();
         update((s) => {
           let u = s.users.find((x) => x.email === 'admin@local');
-          const users = u ? s.users : [...s.users, (u = { id: 'admin', name: 'Admin', email: 'admin@local', isAdmin: true, createdAt: new Date().toISOString() })];
-          return { users, session: { userId: u.id, role: 'admin' } };
+          const users = u
+            ? s.users.map((x) => (x.email === 'admin@local' ? { ...x, lastLogin: now, loginCount: (x.loginCount || 0) + 1 } : x))
+            : [...s.users, (u = { id: 'admin', name: 'Admin', email: 'admin@local', isAdmin: true, createdAt: now, lastLogin: now, loginCount: 1 })];
+          const loginLog = [{ id: uid(), userId: 'admin', name: 'Admin', email: 'admin@local', role: 'admin', at: now }, ...(s.loginLog || [])].slice(0, 100);
+          return { users, loginLog, session: { userId: 'admin', role: 'admin' } };
         });
         return true;
       },
