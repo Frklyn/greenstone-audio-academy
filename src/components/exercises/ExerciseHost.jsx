@@ -1,0 +1,32 @@
+import SignalFlowPuzzle from './SignalFlowPuzzle';
+import ConsoleSurfaceDiagram from './ConsoleSurfaceDiagram';
+import VirtualPatchBay from './VirtualPatchBay';
+import PatchflowExercise from './PatchflowExercise';
+import RackViewer from './RackViewer';
+import DanteSimulator from './DanteSimulator';
+import ClickRoutingExercise from './ClickRoutingExercise';
+import DoNotDoModule from './DoNotDoModule';
+import SystemSetupExercise from './SystemSetupExercise';
+import Vd716KeysExercise from './Vd716KeysExercise';
+import TroubleshootingExercise from './TroubleshootingExercise';
+import SoundPhysicsLab from './SoundPhysicsLab';
+
+const MAP = {
+  signalFlow: SignalFlowPuzzle,
+  surfaceMap: ConsoleSurfaceDiagram,
+  patchBay: VirtualPatchBay,
+  patchflow: PatchflowExercise,
+  rackView: RackViewer,
+  dante: DanteSimulator,
+  clickRouting: ClickRoutingExercise,
+  doNotDo: DoNotDoModule,
+  systemSetup: SystemSetupExercise,
+  vd716Keys: Vd716KeysExercise,
+  troubleshoot: TroubleshootingExercise,
+  soundPhysics: SoundPhysicsLab,
+};
+
+export default function ExerciseHost({ id }) {
+  const C = MAP[id];
+  return C ? <C /> : null;
+}

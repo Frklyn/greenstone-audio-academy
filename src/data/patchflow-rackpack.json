@@ -1,0 +1,104 @@
+{
+  "source": "PATCHFLOW.pdf (patchflow.eu Rack Pack — \"My first show\", exported 13/12/2026 09:34)",
+  "status": "draft",
+  "requestedBy": "Jaydon Mutombo · FOH Engineer",
+  "notes": "Transcribed verbatim. 'toCheck' marks ends the PDF itself flags as 'to check' / 'connecteur à préciser' / length 'to define'. Do not fill these in — admin must update.",
+  "racks": [
+    {
+      "id": "amps",
+      "name": "Amps and Racks",
+      "heightU": 20,
+      "weightKg": 1.6,
+      "power": null,
+      "partialTotalsNote": "Power draw unknown for CDM64, Netgear M4250-10G2F-PoE+, Martin Audio iK42, Shure UA844+SWB; weight unknown for CDM64, Netgear, iK42.",
+      "devices": [
+        { "pos": "U19–20", "u": 19, "heightU": 2, "model": "Martin Audio iK42", "kind": "amp" },
+        { "pos": "U17–18", "u": 17, "heightU": 2, "model": "Martin Audio iK42", "kind": "amp" },
+        { "pos": "U15–16", "u": 15, "heightU": 2, "model": "Martin Audio iK42", "kind": "amp" },
+        { "pos": "U13–14", "u": 13, "heightU": 2, "model": "Martin Audio iK42", "kind": "amp" },
+        { "pos": "U12", "u": 12, "heightU": 1, "model": "Netgear M4250-10G2F-PoE+", "kind": "network" },
+        { "pos": "U11", "u": 11, "heightU": 1, "model": "Netgear M4250-10G2F-PoE+", "kind": "network" },
+        { "pos": "U10", "u": 10, "heightU": 1, "model": "Shure UA844+SWB (antenna distribution)", "kind": "rf", "depthMm": 172, "weightKg": 1.6 },
+        { "pos": "U2–9", "u": 2, "heightU": 8, "model": "Allen & Heath dLive CDM64", "kind": "mixrack", "note": "CDM64" }
+      ],
+      "wiring": [
+        { "no": 1, "type": "Analogue audio (XLR)", "qty": 64, "length": "~1 m", "from": "CDM64 (U2–9)", "fromPort": "IN 1", "to": "Martin Audio iK42 (U19–20)", "toPort": "OUT 1", "toCheck": [], "reviewerNote": "PDF draws this as XLR male → speakON NL4 from CDM64 IN 1 to iK42 OUT 1 (×64). Direction/purpose looks unusual — confirm with FOH engineer. Excluded from quizzes." },
+        { "no": 2, "type": "Speaker NL8 > NL8", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "NL8 1-4", "to": "Speakers", "toPort": null, "text": "channels 1 to 4", "toCheck": ["Speaker-end connector to define", "Length to define"] },
+        { "no": 3, "type": "Speaker NL8 > NL8", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "NL8 5-7", "to": "Speakers", "toPort": null, "text": "channels 5 to 7", "toCheck": ["Speaker-end connector to define", "Length to define"] },
+        { "no": 4, "type": "Speaker NL8 > NL8", "qty": 1, "length": null, "from": "Martin Audio iK42 (U15–16)", "fromPort": "NL8 1-4", "to": "Speakers", "toPort": null, "text": "channels 1 to 4", "toCheck": ["Speaker-end connector to define", "Length to define"] },
+        { "no": 5, "type": "Speaker NL8 > NL8", "qty": 1, "length": null, "from": "Martin Audio iK42 (U13–14)", "fromPort": "NL8 1-4", "to": "Speakers", "toPort": null, "text": "channels 1 to 4", "toCheck": ["Speaker-end connector to define", "Length to define"] },
+        { "no": 6, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 1", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 7, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 2", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 8, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 3", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 9, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 4", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 10, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 5", "to": "Signal (FOH)", "toPort": null, "toCheck": ["Both ends gender to check", "Length to define"] },
+        { "no": 11, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 6", "to": "Signal (FOH)", "toPort": null, "toCheck": ["Both ends gender to check", "Length to define"] },
+        { "no": 12, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U17–18)", "fromPort": "IN 7", "to": "Signal (FOH)", "toPort": null, "toCheck": ["Both ends gender to check", "Length to define"] },
+        { "no": 13, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U15–16)", "fromPort": "IN 1", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 14, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U15–16)", "fromPort": "IN 2", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 15, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U15–16)", "fromPort": "IN 3", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 16, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U15–16)", "fromPort": "IN 4", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 17, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U13–14)", "fromPort": "IN 1", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 18, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U13–14)", "fromPort": "IN 2", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 19, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U13–14)", "fromPort": "IN 3", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] },
+        { "no": 20, "type": "Analogue audio (XLR)", "qty": 1, "length": null, "from": "Martin Audio iK42 (U13–14)", "fromPort": "IN 4", "to": "Signal (FOH)", "toPort": null, "toCheck": ["FOH-end gender to check", "Length to define"] }
+      ]
+    },
+    {
+      "id": "rack2",
+      "name": "Rack 2",
+      "heightU": 12,
+      "weightKg": 18.4,
+      "power": "253 W · 1.1 A",
+      "devices": [
+        { "pos": "U12", "u": 12, "heightU": 1, "model": "Shure ULXD4Q", "kind": "rf", "depthMm": 274, "weightKg": 3.5, "powerW": 32 },
+        { "pos": "U11", "u": 11, "heightU": 1, "model": "Shure ULXD4Q", "kind": "rf", "depthMm": 274, "weightKg": 3.5, "powerW": 32 },
+        { "pos": "U10 ½ left", "u": 10, "half": "left", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U10 ½ right", "u": 10, "half": "right", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U9 ½ left", "u": 9, "half": "left", "heightU": 1, "model": "Shure PSM300 P3T (half-rack)", "kind": "iem", "depthMm": 172, "weightKg": 0.8, "powerW": 4 },
+        { "pos": "U9 ½ right", "u": 9, "half": "right", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U8 ½ left", "u": 8, "half": "left", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U8 ½ right", "u": 8, "half": "right", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U7 ½ left", "u": 7, "half": "left", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U7 ½ right", "u": 7, "half": "right", "heightU": 1, "model": "Shure PSM900 P9T (half-rack)", "kind": "iem", "depthMm": 177, "weightKg": 0.9, "powerW": 6 },
+        { "pos": "U6", "u": 6, "heightU": 1, "model": "Shure PA821B (combiner)", "kind": "rf", "depthMm": 365, "weightKg": 4.8, "powerW": 143 }
+      ],
+      "wiring": [
+        { "no": 1, "type": "Network (RJ45, etherCON)", "qty": 1, "length": null, "from": "Shure ULXD4Q (U12)", "fromPort": "PRI", "to": "Switch A (outside the rack)", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 2, "type": "Network (RJ45, etherCON)", "qty": 1, "length": null, "from": "Shure ULXD4Q (U12)", "fromPort": "SEC", "to": "Switch B (outside the rack)", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 3, "type": "Network (RJ45, etherCON)", "qty": 1, "length": null, "from": "Shure ULXD4Q (U11)", "fromPort": "PRI", "to": "Switch A (outside the rack)", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 4, "type": "Network (RJ45, etherCON)", "qty": 1, "length": null, "from": "Shure ULXD4Q (U11)", "fromPort": "SEC", "to": "Switch B (outside the rack)", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 5, "type": "RF antenna (BNC)", "qty": 2, "length": "~1 m", "from": "Shure ULXD4Q (U12)", "fromPort": "ANT A/B", "to": "Shure PA821B (combiner) (U6)", "toPort": "OUT 1 A/B", "toCheck": [] },
+        { "no": 6, "type": "RF antenna (BNC)", "qty": 2, "length": "~1 m", "from": "Shure ULXD4Q (U11)", "fromPort": "ANT A/B", "to": "Shure PA821B (combiner) (U6)", "toPort": "OUT 2 A/B", "toCheck": [] },
+        { "no": 7, "type": "RF antenna (BNC)", "qty": 1, "length": "~0.5 m", "from": "Shure PSM900 P9T (U9 ½ right)", "fromPort": "RF OUT", "to": "Shure PSM900 P9T (U10 ½ left)", "toPort": "IN 1", "toCheck": [] },
+        { "no": 8, "type": "RF antenna (BNC)", "qty": 1, "length": "~0.5 m", "from": "Shure PSM900 P9T (U8 ½ left)", "fromPort": "RF OUT", "to": "Shure PSM900 P9T (U10 ½ left)", "toPort": "IN 2", "toCheck": [] },
+        { "no": 9, "type": "RF antenna (BNC)", "qty": 1, "length": "~0.5 m", "from": "Shure PSM900 P9T (U8 ½ right)", "fromPort": "RF OUT", "to": "Shure PSM900 P9T (U10 ½ left)", "toPort": "IN 3", "toCheck": [] },
+        { "no": 10, "type": "RF antenna (BNC)", "qty": 2, "length": null, "from": "Shure PA821B (combiner) (U6)", "fromPort": "ANT A/B", "to": "Receive antennas", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 11, "type": "RF antenna (BNC)", "qty": 1, "length": null, "from": "Shure PSM900 P9T (U10 ½ left)", "fromPort": "ANT", "to": "IEM antenna", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 12, "type": "RF antenna (BNC)", "qty": 1, "length": null, "from": "Shure PSM900 P9T (U10 ½ right)", "fromPort": "ANT", "to": "IEM antenna", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 13, "type": "RF antenna (BNC)", "qty": 1, "length": null, "from": "Shure PSM300 P3T (U9 ½ left)", "fromPort": "ANT", "to": "IEM antenna", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 14, "type": "RF antenna (BNC)", "qty": 1, "length": null, "from": "Shure PSM900 P9T (U7 ½ left)", "fromPort": "ANT", "to": "IEM antenna", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] },
+        { "no": 15, "type": "RF antenna (BNC)", "qty": 1, "length": null, "from": "Shure PSM900 P9T (U7 ½ right)", "fromPort": "ANT", "to": "IEM antenna", "toPort": null, "toCheck": ["Outside-end connector to check", "Length to define"] }
+      ]
+    }
+  ],
+  "gearToPull": [
+    { "qty": 7, "model": "Shure PSM900 P9T (half-rack)", "heightU": 1, "rack": "Rack 2" },
+    { "qty": 4, "model": "Martin Audio iK42", "heightU": 2, "rack": "Amps and Racks" },
+    { "qty": 2, "model": "Netgear M4250-10G2F-PoE+", "heightU": 1, "rack": "Amps and Racks" },
+    { "qty": 2, "model": "Shure ULXD4Q", "heightU": 1, "rack": "Rack 2" },
+    { "qty": 1, "model": "Allen & Heath dLive CDM64", "heightU": 8, "rack": "Amps and Racks" },
+    { "qty": 1, "model": "Shure PA821B (combiner)", "heightU": 1, "rack": "Rack 2" },
+    { "qty": 1, "model": "Shure PSM300 P3T (half-rack)", "heightU": 1, "rack": "Rack 2" },
+    { "qty": 1, "model": "Shure UA844+SWB (antenna distribution)", "heightU": 1, "rack": "Amps and Racks" }
+  ],
+  "cablesNeeded": [
+    { "qty": 3, "cable": "RF antenna (BNC)", "length": "~0.5 m" },
+    { "qty": 4, "cable": "RF antenna (BNC)", "length": "~1 m" },
+    { "qty": 7, "cable": "RF antenna (BNC)", "length": "to define" },
+    { "qty": 64, "cable": "Analogue audio (XLR)", "length": "~1 m" },
+    { "qty": 15, "cable": "Analogue audio (XLR)", "length": "to define" },
+    { "qty": 4, "cable": "Speaker NL8 > NL8", "length": "to define" },
+    { "qty": 4, "cable": "Network (RJ45, etherCON)", "length": "to define" }
+  ]
+}

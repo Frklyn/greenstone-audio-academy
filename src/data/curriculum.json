@@ -1,0 +1,807 @@
+{
+  "passMark": 0.8,
+  "questionsPerQuiz": 10,
+  "modules": [
+    {
+      "id": "m0",
+      "order": 1,
+      "week": 1,
+      "weekTitle": "Week 1 · Acoustics, The Ear & Sound Physics",
+      "title": "The Ear, Sound Physics, Phase & Time Alignment",
+      "icon": "Ear",
+      "summary": "Crash course on how we hear, what sound is, frequency & wavelength, out-of-phase cancellation, and time alignment.",
+      "lessons": [
+        {
+          "id": "m0-sound",
+          "title": "What Sound Is (Basic Physics)",
+          "diagram": "earWave",
+          "body": [
+            "Sound is a mechanical pressure wave traveling through air as alternating compressions (high pressure) and rarefactions (low pressure). In air at room temperature, sound travels at roughly 343 meters per second (~2.9 ms per meter).",
+            "Frequency (Hz) is how many wave cycles pass per second — our brains hear this as PITCH. Human hearing spans roughly 20 Hz (deep sub-bass) to 20,000 Hz (20 kHz, airy highs).",
+            "Wavelength (λ = Speed of Sound ÷ Frequency) is the physical size of one wave. A 50 Hz bass wave is nearly 7 meters long, while a 5 kHz vocal consonant is less than 7 centimeters!",
+            "Amplitude (measured in dB SPL) is the intensity of the pressure wave — perceived as LOUDNESS."
+          ]
+        },
+        {
+          "id": "m0-ear",
+          "title": "How the Human Ear Hears, Decibels & Hearing Safety",
+          "widget": "decibelScale",
+          "body": [
+            "Sound enters the Outer Ear (pinna & ear canal) → vibrates the Eardrum (tympanic membrane) → gets amplified mechanically by three tiny Middle Ear bones (ossicles) → travels into the fluid-filled Cochlea in the Inner Ear.",
+            "Inside the cochlea, microscopic hair cells respond to different frequencies and send electrical signals along the auditory nerve to your brain. Once damaged by excessive volume, hair cells NEVER grow back.",
+            "Understanding Decibels (dB): Decibels are logarithmic, not linear. Every +3 dB doubles acoustic power; +6 dB doubles voltage/sound pressure; and +10 dB is perceived by the human ear as roughly TWICE as loud.",
+            "Equal-Loudness (Fletcher-Munson): human ears are most sensitive between 2 kHz and 5 kHz (where speech clarity and vocal harshness live) and less sensitive to low bass at quiet volumes. That's why mixes feel thin when quiet and bass-heavy when pushed loud."
+          ],
+          "quickCheck": {
+            "q": "If you increase the PA volume by +3 dB, how much more acoustic power are the amplifiers delivering?",
+            "options": ["Double the power (2×)", "Ten times the power (10×)", "Only 3% more power", "Half the power"],
+            "answer": 0,
+            "explain": "Because decibels are logarithmic, +3 dB requires DOUBLE the amplifier power, even though it only sounds slightly louder."
+          }
+        },
+        {
+          "id": "m0-phase",
+          "title": "Phase, Out-of-Phase Cancellation & Comb Filtering",
+          "body": [
+            "Phase describes where a wave is in its 360° cycle at a given moment. When two identical waves arrive together (0° offset), they are IN PHASE and reinforce each other (+6 dB louder).",
+            "When two identical waves arrive 180° opposite each other (one pushing while the other pulls), they are OUT OF PHASE and cancel each other out — causing thin, hollow audio or missing low-end.",
+            "Comb Filtering happens when a signal mixes with a slightly delayed copy of itself (e.g. two singers standing too close with open mics, or a mic picking up strong stage reflections), creating hollow metallic notches. Use the 3:1 Rule (keep mics at least 3× farther apart than each mic is from its source) and use the console Polarity (Ø) switch when two mics face opposite sides of a drum (e.g. Snare Top & Bottom)."
+          ]
+        },
+        {
+          "id": "m0-time",
+          "title": "Time Alignment",
+          "body": [
+            "Because sound takes ~2.9 ms to travel every 1 meter, speakers placed at different physical depths (such as Main PA arrays, floor Subwoofers, Sidefills, or Delay speakers) will arrive at the congregation's ears at different times.",
+            "Time Alignment adds electronic delay (in milliseconds) to the closer speaker so acoustic waves from both speakers arrive IN PHASE at the same instant.",
+            "Result: tighter, punchier bass between Mains and Subs, clearer vocals, and zero smeared echoes. Formula: Delay (ms) = Distance (m) ÷ 0.343 (or roughly Distance in meters × 2.9 ms)."
+          ]
+        }
+      ],
+      "exercises": ["soundPhysics"],
+      "remedial": null,
+      "staticQuestions": [
+        { "id": "m0.s.speed", "q": "Roughly how fast does sound travel through air at room temperature?", "options": ["~343 m/s (about 2.9 ms per meter)", "~3,430 m/s", "~34 m/s", "Instantaneously (speed of light)"], "answer": 0, "explain": "Sound travels at ~343 m/s, which equals roughly 2.9 milliseconds per meter.", "tags": ["physics"] },
+        { "id": "m0.s.hearing", "q": "What is the typical frequency range of human hearing, and where are our ears MOST sensitive?", "options": ["20 Hz – 20 kHz; most sensitive around 2–5 kHz", "100 Hz – 5 kHz; most sensitive at 40 Hz", "5 Hz – 50 kHz; equally sensitive everywhere", "500 Hz – 10 kHz; most sensitive at 18 kHz"], "answer": 0, "explain": "Humans hear ~20 Hz–20 kHz, with peak sensitivity in the 2–5 kHz vocal presence band (Fletcher-Munson curve).", "tags": ["ear", "physics"] },
+        { "id": "m0.s.outphase", "q": "What happens when two identical sound waves arrive 180° out of phase?", "options": ["Destructive interference — they cancel each other out", "They double in loudness (+6 dB)", "They turn into stereo reverb", "They enable phantom power"], "answer": 0, "explain": "At 180° phase offset, compression meets rarefaction and the signals cancel out.", "tags": ["phase", "physics"] },
+        { "id": "m0.s.timealign", "q": "Why do we time-align Main PA speakers with Subwoofers or Delay speakers?", "options": ["So their sound waves arrive at the listener at the same time and sum in phase", "To make the wireless microphones louder", "To reduce Dante sample rate", "To turn off high-pass filters"], "answer": 0, "explain": "Adding delay (~2.9 ms/m) to the closer speaker aligns arrival times so low-end and vocals stay tight and in phase.", "tags": ["time-alignment", "phase"] },
+        { "id": "m0.s.cochlea", "q": "Which part of the inner ear converts vibrations into nerve signals and can be permanently damaged by loud SPL?", "options": ["The cochlea (hair cells)", "The outer pinna", "The XLR connector", "The eardrum bone only"], "answer": 0, "explain": "Cochlear hair cells convert sound vibrations into brain signals and do not regenerate if damaged by excessive volume.", "tags": ["ear"] }
+      ]
+    },
+    {
+      "id": "m12",
+      "order": 2,
+      "week": 2,
+      "weekTitle": "Week 2 · Transducers, Cables, DIs & Speakers",
+      "title": "Microphones: Types & Why Polar Patterns Work",
+      "icon": "Mic",
+      "summary": "Dynamic vs Condenser vs Ribbon transducers, acoustic physics of Cardioid/Supercardioid/Omni pickup patterns, and proximity effect.",
+      "lessons": [
+        {
+          "id": "m12-types",
+          "title": "Dynamic vs Condenser vs Ribbon Microphones",
+          "body": [
+            "All microphones are transducers converting air pressure waves into tiny electrical voltages — but HOW they do it completely changes their sound and stage use:",
+            "• Dynamic (Moving-Coil) Mics: A diaphragm attached to a copper wire coil moves inside a permanent magnet. Needs NO phantom power (+48V), handles extreme volume (snare, guitar amp, loud vocals), and is rugged for stage use (e.g. SM57, SM58, Beta 52).",
+            "• Condenser (Capacitor) Mics: Uses an ultra-thin electrically charged diaphragm next to a fixed backplate. Because the diaphragm is feather-light, it reacts super fast to crisp high-frequency transients — ideal for choir mics, acoustic guitars, crowd mics, and overheads. Requires +48V phantom power (or a battery) to charge the capsule and run its internal preamp.",
+            "• Ribbon Mics: Suspends a paper-thin corrugated aluminum ribbon between magnets. Naturally smooth, warm high-end and a Figure-8 pickup pattern, mostly used in studios or on electric guitar cabs (fragile to wind blasts and some older models can be damaged by +48V!)."
+          ],
+          "quickCheck": {
+            "q": "Why does a Condenser microphone typically capture crisper high-frequency detail than a Dynamic microphone?",
+            "options": ["Its diaphragm is much lighter and has no heavy copper coil attached, so it reacts faster to fast high-frequency vibrations", "It uses a thicker, heavier magnet", "It only works with speaker cables", "It runs at 96 kHz internally"],
+            "answer": 0,
+            "explain": "Less physical mass means faster transient response — that's why condensers excel on choir, acoustic instruments, and crowd mics."
+          }
+        },
+        {
+          "id": "m12-polar",
+          "title": "Why Microphones Pick Up the Way They Do (Polar Pattern Physics)",
+          "widget": "micPolar",
+          "body": [
+            "Why does an Omnidirectional mic hear 360° while a Cardioid mic rejects sound from behind? It comes down to PHASE CANCELLATION inside the mic capsule!",
+            "• Pressure Transducer (Omnidirectional): The back of the diaphragm is completely sealed. Air pressure changes push on the front equally from ANY direction — 360° pickup, zero proximity effect, but feeds back easily near monitors.",
+            "• Pressure-Gradient Transducer (Cardioid / Supercardioid / Figure-8): Vents/ports behind the diaphragm let sound hit BOTH the front and back of the capsule. Acoustic labyrinths delay sound entering from the rear so that when sound comes from 180° behind a Cardioid mic, it hits the front and back IN PHASE at the same instant — pushing equally from both sides so the diaphragm doesn't move (total cancellation = the Null Point!).",
+            "• Proximity Effect: All directional (pressure-gradient) mics boost low frequencies when a singer gets within a few centimeters of the grille. That's why cupping a mic grille ruins the rear vents, turns a Cardioid mic into an Omni, and causes instant feedback!"
+          ],
+          "quickCheck": {
+            "q": "What happens when a singer 'cups' their hand tightly over the lower half of a Cardioid vocal mic grille?",
+            "options": ["It blocks the rear acoustic vents, destroying rear rejection and causing instant feedback & muddy tone", "It doubles the battery life", "It turns on +48V phantom power", "It makes the mic more directional"],
+            "answer": 0,
+            "explain": "Blocking the rear ports stops the phase-cancellation physics that create the cardioid pattern, turning it omnidirectional and prone to feedback."
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "m0", "lessonId": "m0-phase", "label": "Phase, Out-of-Phase Cancellation & Comb Filtering" },
+      "staticQuestions": [
+        { "id": "m12.s.dyn48", "q": "Does a standard Dynamic (moving-coil) microphone like an SM57 or SM58 require +48V phantom power?", "options": ["No — it generates voltage magnetically without external power", "Yes — it passes zero audio without +48V", "Only on stereo channels", "Only when connected to a passive speaker"], "answer": 0, "explain": "Dynamic mics generate their signal passively via electromagnetic induction (coil + magnet).", "tags": ["mics", "phantom"] },
+        { "id": "m12.s.cardioidwhy", "q": "How does a Cardioid microphone reject sound coming from 180° directly behind it?", "options": ["Rear acoustic vents delay rear sound so it pushes both sides of the diaphragm equally and cancels out", "A built-in AI chip mutes the back", "The XLR cable blocks rear frequencies", "It only listens to +48V signals"], "answer": 0, "explain": "Directional polar patterns use acoustic phase cancellation via rear capsule ports.", "tags": ["mics", "phase"] },
+        { "id": "m12.s.superwedge", "q": "Where should you place floor wedges for a Supercardioid vocal mic to minimize feedback?", "options": ["Off to the rear sides (~125° / 235°), avoiding the small sensitivity lobe directly at 180°", "Directly in front of the singer", "Dead center at 180° behind the mic", "Stacked on top of the subwoofers"], "answer": 0, "explain": "Supercardioid mics have their deepest null points at ~125° and 235°, with a small rear pickup lobe at 180°.", "tags": ["mics", "monitors"] },
+        { "id": "m12.s.prox", "q": "What is 'Proximity Effect' on a directional microphone?", "options": ["A noticeable boost in bass/low frequencies as the sound source moves very close to the capsule", "Wireless RF dropouts when walking away", "High-frequency cancellation at 10 meters", "Digital latency in the MixRack"], "answer": 0, "explain": "Pressure-gradient (directional) mics naturally boost low end when close-miked.", "tags": ["mics"] }
+      ]
+    },
+    {
+      "id": "m1",
+      "order": 3,
+      "week": 2,
+      "weekTitle": "Week 2 · Transducers, Cables, DIs & Speakers",
+      "title": "Signal Levels, Cables & DI Boxes (Passive vs Active)",
+      "icon": "Waves",
+      "summary": "Mic vs line level, gain staging, and the difference between Aux and Matrix buses — using our real Outputs list.",
+      "lessons": [
+        {
+          "id": "m1-levels",
+          "title": "Mic Level vs Line Level, Microphones & Transducers",
+          "widget": "micPolar",
+          "body": [
+            "Every audio system starts with a TRANSDUCER — a device that converts acoustic energy into electrical voltage (a microphone) or electrical voltage back into air pressure (a speaker).",
+            "A microphone produces a tiny voltage (mic level, ~-60 to -40 dBu). It needs the console preamp to add 25–50 dB of gain before it is usable. Keyboards (Nord Stage 3, Roland Juno), playback computers, wireless receivers, and the Roland VAD716 drum module output line level (+4 dBu / -10 dBV) — thousands of times stronger than mic level.",
+            "Dynamic vs Condenser Mics: Dynamic mics use a rugged moving coil around a magnet (no +48V needed, handles loud drums/guitars/vocals). Condenser mics use an ultra-light charged diaphragm (requires +48V phantom power, captures crisp high-frequency detail for choir, acoustic, and crowd mics).",
+            "Polar Patterns determine where a mic listens and where it rejects sound (the null point). Placing monitor wedges in a mic's null point prevents feedback before you even touch EQ!"
+          ],
+          "quickCheck": {
+            "q": "Where is the best place to position a floor monitor wedge for a Cardioid vocal mic?",
+            "options": ["Directly behind the mic (180° null point)", "Directly in front of the mic capsule (0°)", "Directly on top of the singer's head", "Polar patterns don't affect feedback"],
+            "answer": 0,
+            "explain": "A cardioid microphone has maximum rejection directly behind it (180°), giving you much more gain before feedback."
+          }
+        },
+        {
+          "id": "m1-cables",
+          "title": "Balanced vs Unbalanced Audio, DI Boxes & Digital Audio",
+          "widget": "balancedCable",
+          "body": [
+            "Unbalanced cables (2-conductor TS guitar/keyboard cables) carry signal + ground and act like antennas for hum over runs longer than ~5 meters.",
+            "Balanced cables (3-conductor XLR or TRS) carry Hot (+), Cold (−, polarity-flipped 180°), and Ground. At the preamp, Cold is flipped back — so your audio doubles in phase while any hum picked up along the cable cancels out completely!",
+            "A DI (Direct Injection) box converts a high-impedance unbalanced instrument/line signal into a low-impedance balanced mic-level XLR signal for long stage runs, and adds a Ground Lift switch to break hum-causing ground loops.",
+            "Digital Audio Fundamentals: Consoles convert analog voltage into numbers (ADC) and back (DAC). Sample Rate (48 kHz or 96 kHz) is how many snapshots per second capture frequency range; Bit Depth (24-bit) determines dynamic range (~144 dB theoretical, eliminating tape hiss)."
+          ],
+          "quickCheck": {
+            "q": "How does a balanced XLR cable cancel out electrical hum picked up along a 30-meter stage snake?",
+            "options": ["The preamp flips Pin 3 back, putting the hum 180° out of phase so it cancels", "The rubber jacket blocks all magnetic fields", "It uses +48V to burn off the noise", "It converts the signal to MIDI"],
+            "answer": 0,
+            "explain": "Common-mode rejection uses phase cancellation: identical noise induced on Pin 2 and Pin 3 cancels out when Pin 3 is inverted at the preamp."
+          }
+        },
+        {
+          "id": "m1-di",
+          "title": "Passive vs Active DI Boxes — When & Why to Use Each",
+          "widget": "diCompare",
+          "body": [
+            "A DI (Direct Injection) box bridges the gap between stage instruments (keyboards, guitars, laptops) and the console's mic preamps — converting unbalanced high-impedance jacks into balanced low-impedance XLR.",
+            "• Passive DI (Transformer, NO +48V): Best for HOT active sources like the Nord Stage 3 (Ch 17–18 PIANO), active basses, or playback interfaces. A transformer handles huge signal levels without clipping and gives true galvanic isolation to kill hum.",
+            "• Active DI (Powered Preamp, REQUIRES +48V): Best for passive instruments with weak pickups (passive Bass Ch 11) or long runs needing high input impedance so high frequencies stay crisp. At Greenstone, Roland Juno (Ch 19–20 Keys), Bass (Ch 11), BVID, RD Live, and ProPre all use Active DIs and REQUIRE +48V."
+          ],
+          "quickCheck": {
+            "q": "Why do we often choose a Passive DI for a hot stage keyboard (like a Nord Stage 3) vs an Active DI for a passive bass guitar?",
+            "options": ["Passive DIs handle hot signals without clipping & isolate hum; Active DIs give high impedance so weak passive pickups keep their clarity", "Passive DIs require +48V and Active DIs do not", "Active DIs only work with speakers", "There is no difference between them"],
+            "answer": 0,
+            "explain": "Rule of thumb: Active source → Passive DI; Passive source → Active DI (with +48V ON)."
+          }
+        },
+        {
+          "id": "m1-gain",
+          "title": "Gain staging",
+          "body": [
+            "Set the preamp gain first, with the fader at 0 (unity). Aim for healthy meters on the loudest part of the song without hitting red.",
+            "Faders are for mixing, not for fixing gain. If you are mixing with a fader near the bottom or at the top, revisit the gain.",
+            "Changing preamp gain changes the level going to every Aux (monitor) send that is pre-fader — so changing gain mid-service changes the band's in-ears too."
+          ]
+        },
+        {
+          "id": "m1-buses",
+          "title": "Aux vs Matrix buses",
+          "dataView": "outputs",
+          "body": [
+            "An Aux is a separate mix built from channels — typically monitors and in-ears (e.g. IEM 5, FrontMon, CHOIR Mon).",
+            "A Matrix is built from mixes/buses (Main LR, groups) — used for zones and feeds like MAIN PA, SUBS, SIDEFILL, FOYER, MothersRoom and the Terradek/ATEM stream.",
+            "Look at the Outputs table below: the 'Destination Type' column tells you whether each MixRack socket is fed by an Aux or a Matrix."
+          ]
+        },
+        {
+          "id": "m1-flow",
+          "title": "The signal chain",
+          "diagram": "signalChain",
+          "body": [
+            "Source (mic/instrument) → Preamp (gain) → Channel processing & Fader → Bus (Aux / Group / Main) → Matrix → Output socket → Amp/Speaker or feed."
+          ]
+        }
+      ],
+      "exercises": ["signalFlow"],
+      "remedial": null,
+      "staticQuestions": [
+        { "id": "m1.s.micline", "q": "Which signal needs the MOST preamp gain?", "options": ["A dynamic vocal mic", "A Nord Stage 3 line output", "A playback laptop output", "A wireless receiver line out"], "answer": 0, "explain": "Microphones output mic level, which is far weaker than line level, so they need the most preamp gain.", "tags": ["levels"] },
+        { "id": "m1.s.gainfirst", "q": "When gain staging a new channel, where should the fader be?", "options": ["At 0 dB (unity)", "Fully down", "Fully up", "It does not matter"], "answer": 0, "explain": "Set gain with the fader at unity so the fader has room to mix up and down.", "tags": ["gain"] },
+        { "id": "m1.s.matrixfrom", "q": "A Matrix bus is normally built from…", "options": ["Mixes/buses such as Main LR", "Individual microphones only", "Preamp gain controls", "Phantom power"], "answer": 0, "explain": "Matrices take buses (like Main LR) and send them to zones/feeds such as MAIN PA, FOYER or the stream.", "tags": ["buses"] },
+        { "id": "m1.s.gainmon", "q": "Why is changing preamp gain during a service risky?", "options": ["It changes every pre-fader monitor/IEM mix too", "It mutes the channel", "It turns off phantom power", "It changes the Dante clock"], "answer": 0, "explain": "Pre-fader Aux sends follow the preamp, so the band hears every gain change in their monitors.", "tags": ["gain"] }
+      ]
+    },
+    {
+      "id": "m13",
+      "order": 4,
+      "week": 2,
+      "weekTitle": "Week 2 · Transducers, Cables, DIs & Speakers",
+      "title": "Speakers & Amplifiers: Passive vs Active & Where to Use What",
+      "icon": "Speaker",
+      "summary": "Passive vs Active (powered) speakers, Line Arrays vs Point-Source vs Subs vs Wedges, and why engineers choose each.",
+      "lessons": [
+        {
+          "id": "m13-passive-active",
+          "title": "Passive vs Active (Powered) Speakers",
+          "widget": "speakerRig",
+          "body": [
+            "Every loudspeaker needs an amplifier to turn line-level audio from the console into high-current electrical power that moves speaker cones. The difference is WHERE the amplifier lives:",
+            "• Passive Speakers: Contain ONLY the speaker drivers and internal crossover (or bi-amp inputs). External rack amplifiers (like Greenstone's 4 × Martin Audio iK42 amps) power them via heavy-gauge NL4 / NL8 speakON cables. Churches and concert venues prefer passive systems for flown Main PA & Subs because cabinets are lighter to rig safely, no AC mains power is needed in the roof, and all DSP, limiting, and temperature monitoring stay centralized in the amp rack.",
+            "• Active (Powered) Speakers: Have the amplifier and DSP built right into the back of the speaker cabinet. They require TWO cables (balanced XLR signal + AC power). They shine in portable church setups, youth rooms, foyer fills, or quick stage wedges where dragging an amp rack isn't practical."
+          ],
+          "quickCheck": {
+            "q": "Why do permanent church sanctuaries and touring rigs usually fly Passive speakers powered by rack amps (like Martin Audio iK42)?",
+            "options": ["Lighter cabinets to fly, single NL4/NL8 cable run, and centralized amp/DSP protection in the rack", "Passive speakers don't need any cables at all", "Active speakers cannot play vocals", "Passive speakers run on +48V phantom power"],
+            "answer": 0,
+            "explain": "Centralizing amps in the rack simplifies rigging, cooling, DSP management, and servicing."
+          }
+        },
+        {
+          "id": "m13-types",
+          "title": "Speaker Types & Where We Use Each",
+          "body": [
+            "• Point-Source Speakers: Single full-range cabinet projecting in a fixed cone (e.g. 90° × 50°). Great for small-to-medium rooms, sidefills, front fills, and stage wedges.",
+            "• Line Arrays: Multiple cabinets stacked/flown in a vertical curve that couple acoustically to throw clear, even sound over long distances with less ceiling/floor bounce — ideal for wide or deep sanctuaries.",
+            "• Subwoofers (SUBS): Dedicated low-frequency cabinets (30–100 Hz) that take the heavy bass load off the Main PA so vocals stay crystal clear. Fed from their own Matrix (MixRack 27–28) for independent control.",
+            "• Stage Wedges & Sidefills (FrontMon / CHOIR Mon / SIDEFILL): Angled floor monitors or side-stage speakers built to project cleanly toward performers without washing into the congregation.",
+            "• Zone / Delay Speakers (FOYER / MothersRoom / OutsideS): Dedicated Matrix feeds delayed/leveled independently for lobbies, parents' rooms, and overflow spaces."
+          ],
+          "quickCheck": {
+            "q": "Why do we feed Subwoofers from their own Matrix (SUBS L/R) instead of letting Main PA tops handle all the 40 Hz bass?",
+            "options": ["Offloading sub-bass keeps Main PA tops cleaner and louder for vocals, and lets us time-align and level subs independently", "Subwoofers only play vocals", "Main PA speakers cannot connect to Matrix buses", "It turns off high-pass filters"],
+            "answer": 0,
+            "explain": "Separating subs onto a dedicated Matrix gives tighter low-end control, proper time alignment, and cleaner vocal clarity in the tops."
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "m0", "lessonId": "m0-time", "label": "Time Alignment" },
+      "staticQuestions": [
+        { "id": "m13.s.cable", "q": "What kind of cable connects a Martin Audio iK42 rack amplifier to passive Main PA speakers?", "options": ["Heavy-gauge speaker cable (NL4 / NL8 speakON)", "Standard thin XLR microphone cable", "Unbalanced guitar TS cable", "USB cable"], "answer": 0, "explain": "Amplifier-to-speaker runs carry high current and must use heavy-gauge speaker cable (NL4/NL8 speakON), never mic or instrument cable.", "tags": ["speakers"] },
+        { "id": "m13.s.active2", "q": "What two connections does an Active (powered) speaker need to operate?", "options": ["A balanced line-level audio signal (XLR) AND AC mains power", "Only an NL8 speakON cable", "Only +48V phantom power", "A Cat5e Dante cable only"], "answer": 0, "explain": "Because the amp is inside the cabinet, active speakers need both AC mains power and a line-level signal.", "tags": ["speakers"] },
+        { "id": "m13.s.linearray", "q": "Why are Line Arrays used in larger church sanctuaries instead of a single Point-Source speaker?", "options": ["Vertical coupling throws sound evenly from front to back while minimizing ceiling/floor reflections", "They don't need amplifiers", "They automatically mix the band", "They only reproduce sub-bass below 60 Hz"], "answer": 0, "explain": "Line arrays control vertical dispersion tightly, keeping volume consistent across deep rooms.", "tags": ["speakers"] }
+      ]
+    },
+    {
+      "id": "m11",
+      "order": 5,
+      "week": 3,
+      "weekTitle": "Week 3 · Mixing, EQ, Compression & Inserts",
+      "title": "Mixing, EQ, Compression & Inserts",
+      "icon": "SlidersHorizontal",
+      "summary": "Gain structure, fader mix with panning, HPF/LPF filters, EQ & compression, and using Inserts (dLive Dyn8 & De-Esser FX).",
+      "lessons": [
+        {
+          "id": "m11-gain-structure",
+          "title": "Gain Structure & Why It Matters",
+          "diagram": "gainMeter",
+          "body": [
+            "Gain structure is setting the right signal level at every stage — from the mic or instrument, through the CDM64 preamp, channel processing, buses, and finally into the Martin Audio amplifiers.",
+            "Why it matters: if your input gain is too low, you amplify hiss (poor signal-to-noise ratio) and compressors/gates will not trigger properly. If it is too hot, you clip the preamp and cause harsh digital distortion that cannot be fixed downstream.",
+            "Target -18 dBFS (0 VU, solid green/yellow on dLive meters) on the loudest musical passages, with the channel fader at 0 dB (unity). Because monitor Aux sends are pre-fader, clean gain structure also gives every musician a predictable, healthy IEM mix."
+          ]
+        },
+        {
+          "id": "m11-fader-pan",
+          "title": "Fader Mix & Panning",
+          "body": [
+            "Before reaching for EQ or compression, build a musical balance using only faders and panning. Start with the foundation (Kick, Snare, Bass, Lead Vocal), then tuck Keys, Guitars, Tracks, and Backing Vocals around them.",
+            "Panning creates stereo width and prevents instruments from masking each other in the center:",
+            "• Keep anchor elements dead center: Kick (Ch 1), Snare (Ch 2), Bass (Ch 11), and Lead Vocals.",
+            "• Spread stereo sources naturally: VAD716 Overheads/Cymbals (Ch 9–10), Nord Stage 3 (Ch 17–18), Roland Juno (Ch 19–20), and Tracks stems.",
+            "• Pan VAD716 Toms 1–4 across the stereo field and subtly separate Electric Guitars (EG 1 / EG 2) or Acoustic Guitar so the lead vocal always owns the center pocket."
+          ]
+        },
+        {
+          "id": "m11-hpf-lpf",
+          "title": "High-Pass (HPF) & Low-Pass (LPF) Filters",
+          "body": [
+            "A High-Pass Filter (HPF / Low Cut) lets HIGH frequencies pass and cuts everything below the cutoff frequency. It is your #1 tool for a clean, punchy church mix.",
+            "Use HPF on almost everything except Kick and Bass: vocals (80–120 Hz), acoustic & electric guitars (80–120 Hz), keys/pads (60–100 Hz), and hi-hat/cymbals (200–400 Hz). Removing unneeded sub-rumble keeps the subwoofers clean and prevents stage mud.",
+            "A Low-Pass Filter (LPF / High Cut) lets LOW frequencies pass and rolls off harsh ultra-high frequencies — useful for taming fizz on distorted electric guitars, overly bright synth pads, or cymbal bleed in tom/vocal mics."
+          ]
+        },
+        {
+          "id": "m11-eq-comp",
+          "title": "The Purpose of EQ, Frequency Bands & Compression",
+          "widget": "eqBands",
+          "body": [
+            "EQ (Equalization) shapes tone and carves space across the 20 Hz – 20 kHz spectrum so instruments don't mask each other. Parametric EQ gives you 3 controls per band: Frequency (where), Gain (boost/cut), and Q / Bandwidth (wide surgical vs narrow surgical). Golden rule: CUT muddy/boxy frequencies (250–500 Hz) first before boosting highs.",
+            "Bell vs Shelf EQ: A Bell curve boosts or cuts around a specific center frequency; a High/Low Shelf lifts or lowers everything above/below a frequency (great for adding subtle 'air' above 10 kHz).",
+            "Depth & Space (Reverb & Delay): While panning creates Left-to-Right width, Reverb and Delay create Front-to-Back depth. Dry, bright sounds feel close and intimate; wetter, darker sounds sit further back in the mix."
+          ],
+          "quickCheck": {
+            "q": "A mix sounds muddy and 'like a blanket is over the speakers.' Which frequency zone should you inspect and gently cut first?",
+            "options": ["Low-Mids (250 – 500 Hz)", "Sub-Bass (20 – 40 Hz)", "Air (12 – 16 kHz)", "Ultrasonic (30 kHz)"],
+            "answer": 0,
+            "explain": "Buildup in the 250–500 Hz low-mid 'mud zone' across keys, guitars, and vocals is the #1 cause of a cloudy mix."
+          }
+        },
+        {
+          "id": "m11-comp-lab",
+          "title": "Compression Deep Dive (Threshold, Ratio, Attack & Release)",
+          "widget": "compSim",
+          "body": [
+            "Compression automatically turns down the loudest peaks of a signal so the overall level stays steady and present in the mix without constantly riding faders.",
+            "• Threshold: The volume level where the compressor wakes up and starts turning the signal down.",
+            "• Ratio: How aggressively it clamps down above Threshold (e.g. 4:1 means 4 dB over threshold becomes 1 dB out; 10:1+ acts as a Limiter).",
+            "• Attack: How fast it reacts. Fast attack (1–5 ms) catches sharp vocal peaks/snare transients; slower attack (15–30 ms) lets drum punch through before clamping.",
+            "• Release: How quickly it returns to normal after the loud note ends. Too fast causes audible 'pumping'; too slow holds the next quiet word down."
+          ],
+          "quickCheck": {
+            "q": "You want a snare drum's initial crack/punch to come through BEFORE the compressor clamps down on the ring. What Attack setting should you choose?",
+            "options": ["A slightly slower Attack (e.g. 15–30 ms)", "The fastest possible Attack (0.1 ms)", "Infinite Ratio", "Turn off the compressor Threshold"],
+            "answer": 0,
+            "explain": "A slower Attack lets the initial transient pass untouched before gain reduction kicks in."
+          }
+        },
+        {
+          "id": "m11-inserts",
+          "title": "What an Insert Is & How to Use It (Dyn8 & De-Esser FX)",
+          "body": [
+            "An INSERT places a processor directly IN-LINE (in series) on a channel or bus — 100% of the signal leaves the channel, passes through the processor, and returns. This is different from a Send/Return FX (like Reverb or Delay), which blends a parallel wet copy alongside the dry signal.",
+            "dLive Dyn8: Allen & Heath's powerhouse insertable processor combining a 4-band Dynamic EQ and a 4-band Multiband Compressor. Unlike static EQ, Dyn8 only cuts a frequency band when it crosses a threshold — ideal for taming harsh upper-mids (2–4 kHz) only when a singer belts, or controlling boominess on an acoustic guitar without making quiet playing sound thin.",
+            "De-Esser as an FX Insert: Patch a De-Esser from the dLive FX rack into a vocal channel's (or vocal group's) Insert point. It detects sharp sibilance ('S', 'T', 'Sh' around 5–8 kHz) and smoothly ducks only that high band when sibilance hits, keeping vocals crisp without piercing ears."
+          ]
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "m1", "lessonId": "m1-gain", "label": "Gain staging" },
+      "staticQuestions": [
+        { "id": "m11.s.gainwhy", "q": "Why is proper gain structure critical before you start mixing?", "options": ["It maximizes signal-to-noise ratio, prevents clipping, and lets compressors/gates and pre-fader IEMs work predictably", "It automatically pans all instruments", "It replaces the need for a PA system", "It turns off phantom power"], "answer": 0, "explain": "Healthy gain structure (-18 dBFS nominal) avoids noise and clipping while ensuring dynamics processors and pre-fader monitor sends behave consistently.", "tags": ["gain"] },
+        { "id": "m11.s.pan", "q": "Which sources should normally stay centered (pan 0) in a live church mix?", "options": ["Kick, Snare, Bass, and Lead Vocals", "Only the Roland Juno and Hi-Hat", "All backing vocals hard left and drums hard right", "Nothing — pan everything hard left/right"], "answer": 0, "explain": "Anchoring Kick, Snare, Bass, and Lead Vocals in the center gives both sides of the sanctuary a solid foundation.", "tags": ["mixing", "panning"] },
+        { "id": "m11.s.hpf", "q": "What does a High-Pass Filter (HPF) set at 100 Hz on a vocal mic do?", "options": ["Cuts rumble and low-end below 100 Hz while letting frequencies above 100 Hz pass", "Cuts all frequencies above 100 Hz", "Boosts the subwoofer send", "Adds reverb to the vocal"], "answer": 0, "explain": "High-Pass lets highs pass and cuts low-end mud/rumble below the cutoff.", "tags": ["eq", "filters"] },
+        { "id": "m11.s.comp", "q": "What is the primary purpose of a Compressor on a vocal channel?", "options": ["Control dynamic range by taming loud peaks so the vocal sits consistently in the mix", "Remove 50/60 Hz electrical hum", "Route audio over Dante Ethernet", "Add echo repeats"], "answer": 0, "explain": "Compression reduces the gap between quiet and loud singing so the vocal stays intelligible without jumping out harshly.", "tags": ["compression"] },
+        { "id": "m11.s.insert", "q": "How does an Insert (like dLive Dyn8 or a De-Esser FX) differ from a Reverb Send/Return?", "options": ["An Insert processes 100% of the signal in series; a Send/Return blends a parallel wet effect", "An Insert only works on subwoofers", "A Send/Return replaces the preamp", "There is no difference"], "answer": 0, "explain": "Inserts sit in-line on a channel/bus (100% series), whereas time-based FX like reverb/delay are usually blended in parallel via Aux sends.", "tags": ["inserts"] },
+        { "id": "m11.s.dyn8", "q": "Why would you insert dLive Dyn8 on a vocal channel instead of only using static EQ?", "options": ["Dyn8 dynamically cuts harsh frequencies only when the singer gets loud/belts, keeping quiet singing full", "Dyn8 turns a dynamic mic into a condenser mic", "Dyn8 assigns MixRack sockets automatically", "Dyn8 replaces the Martin Audio amplifiers"], "answer": 0, "explain": "Dyn8 combines 4-band dynamic EQ and multiband compression, reacting only when a problem frequency crosses threshold.", "tags": ["inserts", "eq"] },
+        { "id": "m11.s.deesser", "q": "What problem does inserting a De-Esser FX on a vocal channel solve?", "options": ["Harsh 'S' / 'Sh' sibilance (5–8 kHz) without dulling the rest of the vocal", "Low-end stage rumble below 80 Hz", "Wireless RF dropouts", "Dante clock mismatch"], "answer": 0, "explain": "A De-Esser targets sibilant high frequencies only when they spike.", "tags": ["inserts", "compression"] }
+      ]
+    },
+    {
+      "id": "m9",
+      "order": 6,
+      "week": 4,
+      "weekTitle": "Week 4 · System Setup, Patching & Stage",
+      "title": "Audio System Setup",
+      "icon": "Power",
+      "summary": "Safe power-up & power-down order, rack-to-PA hookup, line check, and pre-service verification.",
+      "lessons": [
+        {
+          "id": "m9-power",
+          "title": "Power-Up & Power-Down Order (Golden Rule)",
+          "diagram": "powerOrder",
+          "body": [
+            "POWER UP: Always turn on sources, stage boxes, and the console FIRST — and turn on amplifiers / powered speakers LAST (Martin Audio iK42 amps & wedges).",
+            "POWER DOWN: Reverse the order! Mute outputs and turn OFF amplifiers / powered speakers FIRST, then power down the console, MixRack, and stage gear.",
+            "Why? Digital consoles and stage gear send electrical thumps when booting or shutting down. If amps are on, that thump goes straight into the speakers and can blow drivers."
+          ]
+        },
+        {
+          "id": "m9-racks",
+          "title": "Connecting the Racks & Stage",
+          "body": [
+            "1. Confirm Mains power to Amps and Racks (20U) and Rack 2 (12U). Verify the Netgear M4250 switches and dLive CDM64 MixRack boot cleanly.",
+            "2. Confirm FOH C3500 Surface link to the CDM64 MixRack (gigaACE / network link active).",
+            "3. Verify Rack 2 RF: Shure ULXD4Q receivers linked to Switch A (PRI) & Switch B (SEC), PA821B combiner powered, and receive/IEM antennas positioned with clear line-of-sight to stage.",
+            "4. Patch stage inputs into their numbered MixRack sockets (Roland VAD716 drums, Bass DI, Guitars, Nord Stage 3, Roland Juno, Vocals)."
+          ]
+        },
+        {
+          "id": "m9-linecheck",
+          "title": "Line Check & Soundcheck Flow",
+          "body": [
+            "Before the band plays together, run a quick Line Check: test each channel one by one to verify signal arrives on the right console channel, phantom (+48V) is set only where needed, and meters sit comfortably around -18 dBFS (0 VU).",
+            "Check outputs in order: MAIN PA (L/R) → SUBS → SIDEFILL → FrontMon / CHOIR Mon → IEM 5–8 → FOYER / MothersRoom → Terradek/ATEM stream feed.",
+            "Always confirm Click & Cues are muted/unrouted from MAIN PA and the stream before service starts."
+          ]
+        }
+      ],
+      "exercises": ["systemSetup"],
+      "remedial": { "moduleId": "m1", "lessonId": "m1-flow", "label": "The signal chain" },
+      "staticQuestions": [
+        { "id": "m9.s.powerup", "q": "When powering UP the audio system, what should be turned on LAST?", "options": ["Amplifiers & powered speakers (Martin Audio iK42)", "The dLive C3500 Surface", "The CDM64 MixRack", "Wireless mic receivers"], "answer": 0, "explain": "Amps and powered speakers always go ON last so boot thumps from the console or stage gear never hit the speakers.", "tags": ["setup", "power"] },
+        { "id": "m9.s.powerdown", "q": "When shutting DOWN after service, what must be turned off FIRST?", "options": ["Amplifiers & powered speakers", "The MixRack CDM64", "The Nord Stage 3 and Roland Juno", "The Netgear network switches"], "answer": 0, "explain": "Turn amps/speakers OFF first (reverse of power-up) to protect the PA from shutdown pops.", "tags": ["setup", "power"] },
+        { "id": "m9.s.linecheck", "q": "What is the main purpose of a Line Check before full-band soundcheck?", "options": ["Verify every source arrives on the right channel with healthy gain and no buzz", "Set the final reverb levels for every song", "Adjust house lighting cues", "Record the multitrack session"], "answer": 0, "explain": "A line check confirms physical patching, phantom power, and basic gain before the band plays together.", "tags": ["setup"] },
+        { "id": "m9.s.rfant", "q": "How should the wireless receive and IEM antennas be positioned during setup?", "options": ["Elevated with clear line-of-sight to the stage and separated from each other", "Inside the closed metal rack behind the amps", "Flat on the floor under the drum riser", "Taped directly onto the Martin Audio amp chassis"], "answer": 0, "explain": "RF needs clear line-of-sight and physical separation between TX (IEM) and RX (mic) antennas to prevent dropouts and desensitization.", "tags": ["setup", "rf"] }
+      ]
+    },
+    {
+      "id": "m3",
+      "order": 7,
+      "week": 4,
+      "weekTitle": "Week 4 · System Setup, Patching & Stage",
+      "title": "Patching & Stage Management",
+      "icon": "Cable",
+      "summary": "MixRack vs Surface sockets, the virtual patch bay, and the patch/track sheet.",
+      "lessons": [
+        {
+          "id": "m3-how-to-read",
+          "title": "How to Read a Patch Sheet (Column by Column)",
+          "body": [
+            "A patch sheet is the master map between the stage and the console. Always read LEFT TO RIGHT across a single row — never assume Channel # equals Socket #!",
+            "1. Ch (Console Channel): Where the fader lives on the dLive C3500 surface (e.g. Vox 1 is Ch 36).",
+            "2. Name & Color: The source label and its group color (Red = Drums, Green = Guitars/Bass, Yellow = Keys, Mauve = Tracks/Dante, Blue = Vocals, Cyan = Video/Playback).",
+            "3. Rack/Device: WHICH physical box the cable plugs into — MixRack (CDM64 on stage), Surface (FOH desk), Mixrack IO Port 1 (Dante), MixRack DX 1/2 (expander), or USB.",
+            "4. Socket: The exact numbered XLR/port on that device. Stereo sources list TWO sockets (e.g. Nord Stage 3 PIANO = MixRack 17 & 18; Roland Juno Keys = MixRack 19 & 20).",
+            "5. Stereo/Mono & Type: Tells you whether to run 1 cable or 2, and what gear you need on stage (DI, Line Out, Wired Mic, Wireless Mic, Direct XLR).",
+            "6. Phantom (48V): 'Yes' means an active DI or condenser mic that MUST get +48V. '-' means keep +48V OFF (wireless receivers, VAD716 line outs, Dante)."
+          ]
+        },
+        {
+          "id": "m3-patch",
+          "title": "Stage Patching Workflow",
+          "dataView": "inputs",
+          "body": [
+            "Before the band arrives, walk the stage with the channel list. Each line goes to the MixRack socket shown in the Socket column.",
+            "Label both ends of every cable. If a socket is shared in the list, ask the admin — don't guess."
+          ]
+        },
+        {
+          "id": "m3-sheet",
+          "title": "Patch / track sheet (draft)",
+          "dataView": "patchSheet",
+          "body": [
+            "The patch/track sheet tells you which mic, phantom and stand each patch point uses. It is still a draft — only completed rows are used in exercises."
+          ]
+        }
+      ],
+      "exercises": ["patchBay", "patchflow"],
+      "remedial": { "moduleId": "m9", "lessonId": "m9-racks", "label": "Connecting the Racks & Stage" },
+      "staticQuestions": [
+        { "id": "m3.s.readrow", "q": "When reading a patch sheet to plug in a stage mic, which two columns tell you the exact physical jack to plug into?", "options": ["Rack/Device and Socket", "Ch and Phantom (48V)", "Stereo/Mono and Name", "Only the Console Channel number"], "answer": 0, "explain": "Console Channel numbers often differ from physical socket numbers (e.g. Vox 1 is Ch 36 on MixRack Socket 21). Always read Rack/Device + Socket.", "tags": ["patching"] },
+        { "id": "m3.s.label", "q": "Two rows in the channel list share the same socket. What should you do?", "options": ["Flag it to the admin/FOH before patching", "Pick whichever looks right", "Patch both into one socket with a splitter", "Ignore the second row"], "answer": 0, "explain": "Shared sockets are conflicts in the data — confirm before patching.", "tags": ["patching"] },
+        { "id": "m3.s.hotpatch", "q": "Before unplugging a condenser mic you should…", "options": ["Mute the channel and switch off phantom", "Push the fader up", "Turn up the gain", "Nothing — just unplug"], "answer": 0, "explain": "Muting and killing phantom first avoids loud pops through the PA and monitors.", "tags": ["patching", "phantom"] }
+      ]
+    },
+    {
+      "id": "m4",
+      "order": 8,
+      "week": 5,
+      "weekTitle": "Week 5 · Monitoring, ME-1s, Drums & Keys",
+      "title": "RF, IEMs, Wedges & ME-1 Personal Mixers",
+      "icon": "Radio",
+      "summary": "Wireless mics, Shure IEM transmitters, wedges, and Allen & Heath ME-1 personal mixers (used by the band AND Vox 1 & Vox 2).",
+      "lessons": [
+        {
+          "id": "m4-rf",
+          "title": "Wireless mics & RF coordination",
+          "body": [
+            "Every wireless mic and IEM transmitter needs its own clean frequency. Coordination means scanning the room and assigning frequencies that don't interfere.",
+            "Our wireless vocal channels are Vox 1–4, KEREN, MC and HS. Vox 1 and VOX TB are 'Switched' wireless mics.",
+            "In Rack 2 the two Shure ULXD4Q are quad receivers (4 mics each). Their antenna ports go through the PA821B, and both units are networked to Switch A (PRI) and Switch B (SEC)."
+          ]
+        },
+        {
+          "id": "m4-me1",
+          "title": "Allen & Heath ME-1 Personal Mixers (Band + Vox 1 & Vox 2)",
+          "diagram": "me1",
+          "body": [
+            "At Greenstone, our BAND members AND VOX 1 & VOX 2 use Allen & Heath ME-1 personal mixers to dial in their own IEM mixes from 40 Direct Out channels sent over a single Cat5e cable via the ME-U hub.",
+            "Core controls: Press any of the 16 Select keys → Turn the Rotary for Level, Press & Turn for Pan. Hold Shift + Turn to Trim All levels if 'PK!' or 'L' flashes on the OLED screen.",
+            "Local Mic: Built-in ambient mic so musicians can hear teammates speaking on stage (independent of Master Level — never place headphones next to it or it will feed back).",
+            "Master Key: Opens the 3-band Master EQ and built-in Limiter to protect hearing. Hold Shift + Mute to enter Standby (locks controls and mutes audio safely).",
+            "Cabling rule: Link In carries 40 channels + PoE power from the ME-U hub. Link Out daisy-chains audio to another ME-1, but does NOT pass PoE — a daisy-chained ME-1 needs its 12V DC power supply."
+          ]
+        },
+        {
+          "id": "m4-iem",
+          "title": "In-ear monitors",
+          "dataView": "rack",
+          "body": [
+            "Rack 2 holds 7 × PSM900 P9T and 1 × PSM300 P3T IEM transmitters. Some P9Ts chain their RF OUT into another P9T's inputs, which acts as a combiner.",
+            "IEM mixes are Aux buses on the console — see Outputs: IEM 5, IEM 6, IEM 7, IEM 8. Wedges use FrontMon and CHOIR Mon.",
+            "Each IEM Aux leaves the MixRack on its own output socket and feeds a transmitter."
+          ]
+        }
+      ],
+      "exercises": ["rackView"],
+      "remedial": { "moduleId": "m1", "lessonId": "m1-buses", "label": "Aux vs Matrix buses" },
+      "staticQuestions": [
+        { "id": "m4.s.me1who", "q": "Who uses Allen & Heath ME-1 personal mixers at Greenstone?", "options": ["The band AND Vox 1 & Vox 2 for their IEMs", "Only the FOH sound engineer", "Only the livestream camera operator", "Nobody — we don't use ME-1s"], "answer": 0, "explain": "Greenstone runs ME-1 personal mixers for the band as well as Vox 1 and Vox 2 IEMs, fed by the 40 MEu Direct Outs.", "tags": ["monitors", "me1"] },
+        { "id": "m4.s.me1poe", "q": "If you daisy-chain a second ME-1 from the first unit's Link Out port, how must the second ME-1 be powered?", "options": ["With its external 12V DC power supply (Link Out does not carry PoE)", "It automatically receives PoE from Link Out", "With +48V phantom power", "It runs on AA batteries"], "answer": 0, "explain": "Per the ME-1 Getting Started Guide, Link Out passes audio only — it does not carry PoE power.", "tags": ["monitors", "me1"] },
+        { "id": "m4.s.coord", "q": "Why do we coordinate RF frequencies?", "options": ["So wireless mics and IEMs don't interfere with each other", "To make the batteries last longer", "To reduce latency on Dante", "To set phantom power"], "answer": 0, "explain": "Each wireless channel needs a clean, non-intermodulating frequency.", "tags": ["rf"] },
+        { "id": "m4.s.iembus", "q": "An in-ear monitor mix is usually which kind of bus?", "options": ["Aux", "Matrix", "Main LR", "Dante clock"], "answer": 0, "explain": "IEM mixes are built per-channel as Aux sends (see IEM 5–8 in Outputs).", "tags": ["monitors"] }
+      ]
+    },
+    {
+      "id": "m5",
+      "order": 9,
+      "week": 5,
+      "weekTitle": "Week 5 · Monitoring, ME-1s, Drums & Keys",
+      "title": "Roland VAD716 Drums & Keys Rig",
+      "icon": "Drum",
+      "summary": "Greenstone's Roland VAD716 drum routing (Direct/Phones outs + Cymbals on Master Out) plus Nord Stage 3 & Roland Juno keys patching.",
+      "lessons": [
+        {
+          "id": "m5-vd",
+          "title": "Roland VAD716 Drum Routing",
+          "diagram": "vad716",
+          "body": [
+            "We run a Roland VAD716 electronic drum kit. Instead of a single stereo mix, the module splits drums into individual outputs so FOH can mix every piece cleanly.",
+            "Direct / Phones-out style individual outputs carry Kick through Ride across Channels 1–8 (MixRack Sockets 1–8): Ch 1 Kick, Ch 2 Snare, Ch 3 HiHat, Ch 4 Tom 1, Ch 5 Tom 2, Ch 6 Tom 3, Ch 7 Tom 4, Ch 8 Ride. All 8 are Line Out with NO +48V phantom power.",
+            "All Cymbals (overheads) are routed through the VAD716 Master Out (L/R) into Channel 9–10 (OH L, Stereo, MixRack Sockets 9 & 10, Direct XLR, no phantom).",
+            "Because these are line-level outputs, keep preamp gain low and check module output volume if levels suddenly drop."
+          ]
+        },
+        {
+          "id": "m5-keys",
+          "title": "Keys Rig: Nord Stage 3 & Roland Juno",
+          "body": [
+            "Primary Keys (PIANO): Nord Stage 3 patched in stereo to Console Ch 17–18 (MixRack Sockets 17 & 18) via Stereo DI — Phantom Power OFF ('-').",
+            "Second Keys (Keys): Roland Juno patched in stereo to Console Ch 19–20 (MixRack Sockets 19 & 20) via Stereo Active DI — Phantom Power ON ('Yes').",
+            "Always verify stereo pairing (L & R) and keep keyboard master volumes around 70–80% so the DI doesn't clip and FOH gets a clean signal-to-noise ratio."
+          ]
+        }
+      ],
+      "exercises": ["vd716Keys"],
+      "remedial": { "moduleId": "m1", "lessonId": "m1-levels", "label": "Mic vs line level" },
+      "staticQuestions": [
+        { "id": "m5.s.vadmodel", "q": "Which electronic drum kit is installed at Greenstone?", "options": ["Roland VAD716", "Yamaha DTX6", "Alesis Nitro", "Acoustic 5-piece kit"], "answer": 0, "explain": "Greenstone runs a Roland VAD716 kit.", "tags": ["vdkit"] },
+        { "id": "m5.s.vadcymbals", "q": "On our Roland VAD716, where are the cymbals routed?", "options": ["Through the Master Out into OH L/R (Ch 9–10, MixRack 9 & 10)", "On Channel 1 alongside the Kick", "Via Dante IO Port 1", "On MixRack Socket 17 & 18"], "answer": 0, "explain": "Kick through Ride (including all 4 toms) use individual outputs on Ch 1–8, while the cymbals are routed out of the VAD716 Master Out to OH L/R (MixRack 9 & 10).", "tags": ["vdkit"] },
+        { "id": "m5.s.vadtoms", "q": "How many Toms are individually patched from the VAD716, and on which channels?", "options": ["4 Toms on Channels 4, 5, 6, and 7", "2 Toms on Channels 4 and 5", "3 Toms on Channels 5, 6, and 7", "All Toms are summed into the Master Out"], "answer": 0, "explain": "Tom 1–4 are on MixRack Sockets 4–7 (Console Channels 4–7), right between HiHat (Ch 3) and Ride (Ch 8).", "tags": ["vdkit"] },
+        { "id": "m5.s.keysrig", "q": "Which two keyboards make up Greenstone's keys rig?", "options": ["Nord Stage 3 (PIANO, Ch 17–18) and Roland Juno (Keys, Ch 19–20)", "Yamaha Montage and Korg Kronos", "Nord Electro and Casio Privia", "Two Roland Junos"], "answer": 0, "explain": "Nord Stage 3 feeds PIANO (Ch 17–18, MixRack 17–18, no phantom) and the Roland Juno feeds Keys (Ch 19–20, MixRack 19–20, +48V active DI).", "tags": ["keys"] },
+        { "id": "m5.s.di", "q": "You have an unbalanced jack output from a keyboard and a 30 m run to the MixRack. You should…", "options": ["Use a DI box", "Use a speaker cable", "Plug the jack straight into a mic socket", "Turn on phantom power on a raw TS cable"], "answer": 0, "explain": "A DI converts unbalanced line/instrument level to balanced mic level for long runs and prevents hum.", "tags": ["di", "keys"] }
+      ]
+    },
+    {
+      "id": "m10",
+      "order": 10,
+      "week": 6,
+      "weekTitle": "Week 6 · Live Troubleshooting & Standards",
+      "title": "Live Troubleshooting",
+      "icon": "Wrench",
+      "summary": "Systematic fault-finding: no signal, phantom power issues, feedback, hum/buzz, wireless dropouts, and click leaks.",
+      "lessons": [
+        {
+          "id": "m10-method",
+          "title": "The Half-Split Troubleshooting Method",
+          "diagram": "troubleshootFlow",
+          "body": [
+            "Don't panic and randomly twist knobs! Follow the signal path in order: 1) Source (is it on, unmuted, battery fresh?), 2) Cable / DI (plugged in, pad/ground-lift, +48V?), 3) MixRack Socket & Preamp meter, 4) Console Channel (Mute, DCA, Fader, Routing), 5) Output / Amp / Speaker.",
+            "Look at the input meter first: if the console meter moves, the stage side (mic, cable, DI, MixRack) is GOOD — look downstream at mutes, DCAs, routing, or amps. If the meter is dead, look upstream on stage."
+          ]
+        },
+        {
+          "id": "m10-patch-troubleshoot",
+          "title": "Using the Patch Sheet to Troubleshoot Fast",
+          "body": [
+            "When something goes silent or sounds wrong mid-service, open the Patch Sheet FIRST before touching knobs:",
+            "• Verify Device & Socket: Is the cable actually in the right MixRack socket (e.g. Vox 1 is Ch 36 on the console, NOT MixRack 36 — it's MixRack 21!)?",
+            "• Check Stereo Pairs: If only one side of Nord Stage 3 (17 & 18), Roland Juno (19 & 20), or VAD716 Cymbals (9 & 10) is working, trace the missing socket number on the MixRack.",
+            "• Check the 48V Column: No signal on Bass (11), Roland Juno (19–20), BVID (35–36), RD Live (37–38), or ProPre (Surface 1–2)? The patch sheet shows 'Yes' for 48V — verify phantom power is switched ON.",
+            "• Check the Type Column: Vox 1 and VOX TB are listed as 'Switched Wireless Mic' — check the physical mute switch on the handheld before blaming the console."
+          ]
+        },
+        {
+          "id": "m10-common",
+          "title": "Common Church Service Issues & Fixes",
+          "body": [
+            "NO SIGNAL ON ACTIVE DI (Bass Ch 11, Roland Juno Ch 19–20, BVID, RD Live, ProPre): Check +48V phantom power! Active DIs pass zero audio without 48V.",
+            "HUM / BUZZ ON KEYS OR BASS: Toggle the Ground Lift switch on the DI box. Never tape over a power plug's safety earth pin!",
+            "FEEDBACK ON STAGE: Pull down the offending mic's Aux send to FrontMon/CHOIR Mon (or lower Main fader slightly), check mic-to-wedge angle, and engage HPF.",
+            "WIRELESS MIC DEAD: Check transmitter battery & mute switch (Vox 1 and VOX TB are switched mics!), then check RF & AF meters on the Shure ULXD4Q in Rack 2.",
+            "CLICK HEARD IN PA OR LIVESTREAM: Immediately unassign Ch 34 (Click) / Ch 35 (Cues) from Main LR and check Terradek/ATEM matrix sends."
+          ]
+        }
+      ],
+      "exercises": ["troubleshoot"],
+      "remedial": { "moduleId": "m9", "lessonId": "m9-linecheck", "label": "Line Check & Soundcheck Flow" },
+      "staticQuestions": [
+        { "id": "m10.s.patchcheck", "q": "Vox 1 (Ch 36) is dead during line check. You walk to the MixRack CDM64 to check the XLR cable — which socket should you inspect according to the patch sheet?", "options": ["MixRack Socket 21", "MixRack Socket 36", "Surface Socket 1", "Mixrack IO Port 1 ch 36"], "answer": 0, "explain": "Reading across the patch sheet: Ch 36 Vox 1 is patched to MixRack Socket 21. Checking Socket 36 would waste time on the wrong input.", "tags": ["troubleshooting", "patching"] },
+        { "id": "m10.s.meter", "q": "A singer has no sound in the PA, but their channel meter on the console IS bouncing normally. Where is the fault?", "options": ["Downstream of the preamp (mute, DCA, bus routing, matrix, or amp)", "The microphone battery is dead", "The XLR cable on stage is unplugged", "The MixRack socket is broken"], "answer": 0, "explain": "A healthy input meter proves audio reached the console preamp. Check mutes, DCAs, Main LR assignment, and output routing.", "tags": ["troubleshooting"] },
+        { "id": "m10.s.juno48", "q": "The Roland Juno (Ch 19–20) suddenly has zero signal at the console, though its headphones work. What is the first thing to check?", "options": ["Whether +48V phantom power is ON for its active DI", "Whether the Martin Audio amps are on", "Whether Dante clock is 96 kHz", "Whether the drummer's VAD716 is muted"], "answer": 0, "explain": "Ch 19–20 (Keys / Roland Juno) uses an active DI requiring +48V phantom power. Without 48V, an active DI passes no signal.", "tags": ["troubleshooting", "phantom", "keys"] },
+        { "id": "m10.s.hum", "q": "You hear a 50/60 Hz hum coming from the Nord Stage 3. What is the safe fix?", "options": ["Engage the Ground Lift switch on the stereo DI box", "Remove the earth pin on the keyboard power cable", "Turn on +48V phantom power", "Turn down the subwoofers"], "answer": 0, "explain": "A DI Ground Lift breaks the audio ground loop safely without compromising electrical safety.", "tags": ["troubleshooting", "keys"] },
+        { "id": "m10.s.feedback", "q": "A vocal mic starts ringing/feeding back in the front wedges during worship. What is your fastest safe first move?", "options": ["Pull back that mic's send to FrontMon (or dip the channel fader) and check mic position", "Turn off the main PA amplifiers immediately", "Unplug the vocal receiver from the MixRack", "Turn on +48V phantom power"], "answer": 0, "explain": "Reducing the loop gain in the monitor send stops wedge feedback cleanly without killing the entire service.", "tags": ["troubleshooting", "monitors"] }
+      ]
+    },
+    {
+      "id": "m14",
+      "order": 11,
+      "optional": true,
+      "title": "Cable Wiring, Connectors & Turnarounds",
+      "icon": "Cable",
+      "summary": "Optional hands-on wiring guide with diagrams: XLR pinouts, TS/TRS jacks, speakON NL4/NL8, turnarounds, and Cat5e/EtherCon T568B.",
+      "lessons": [
+        {
+          "id": "m14-xlr",
+          "title": "3-Pin XLR Balanced Audio Wiring (AES14)",
+          "diagram": "xlr",
+          "body": [
+            "XLR is the backbone of every live audio stage. Standard AES14 wiring: Pin 1 = Shield / Ground, Pin 2 = Hot (+), Pin 3 = Cold (−, 180° inverted).",
+            "Remember the gender rule: Male XLR (pins) sends audio OUT (mic bottom, DI output, console output); Female XLR (sockets) receives audio IN (MixRack input, amp input). Look carefully when soldering — Female pin layout is the mirror image of Male!",
+            "Always test newly soldered XLRs with a cable tester for continuity AND make sure Pin 2 and Pin 3 aren't swapped (which would put the cable 180° out of phase!)."
+          ],
+          "quickCheck": {
+            "q": "If Pin 2 and Pin 3 are accidentally swapped while soldering an XLR cable, what happens?",
+            "options": ["The signal still passes, but it is 180° out of phase (polarity inverted)!", "The cable catches fire", "Phantom power doubles to 96V", "Only stereo audio passes"],
+            "answer": 0,
+            "explain": "Swapping Hot (+) and Cold (−) creates a polarity-reversed cable, which can cause bass cancellation when summed with other mics."
+          }
+        },
+        {
+          "id": "m14-jacks",
+          "title": "Jacks: TS (Mono) vs TRS (Balanced Mono or Stereo)",
+          "diagram": "jack",
+          "body": [
+            "¼\" (6.35 mm) and 3.5 mm jacks come in two main flavors — count the black insulator rings on the plug!",
+            "• TS (1 black ring = Tip + Sleeve): 2-conductor unbalanced mono cable. Used for guitars, basses, and short runs from keyboards (Nord Stage 3 / Roland Juno) into DI boxes.",
+            "• TRS (2 black rings = Tip + Ring + Sleeve): 3-conductor cable used in TWO completely different ways: (1) Balanced Mono (Tip = Hot +, Ring = Cold −, Sleeve = Ground — maps directly to XLR Pin 2/3/1) OR (2) Unbalanced Stereo (Tip = Left, Ring = Right, Sleeve = Ground — used for headphones and the ME-1 Phones output!).",
+            "Watch out: plugging a stereo TRS output into a balanced mono TRS input will cancel the center (vocals/kick disappear!) because the balanced input subtracts Ring from Tip!"
+          ],
+          "quickCheck": {
+            "q": "What happens if you plug a Stereo TRS headphone output directly into a Balanced Mono TRS line input?",
+            "options": ["Center-panned audio (vocals, kick, bass) cancels out because the balanced input subtracts Ring from Tip!", "It becomes louder in stereo", "It turns on +48V phantom power", "Nothing — it sounds identical"],
+            "answer": 0,
+            "explain": "Balanced inputs invert Ring and sum it with Tip, cancelling anything identical on Left and Right. Always use a TRS-to-Dual-TS Y-cable (or stereo DI) to split stereo!"
+          }
+        },
+        {
+          "id": "m14-speakon",
+          "title": "speakON Wiring: NL2, NL4 & NL8 (Martin Audio iK42)",
+          "diagram": "speakon",
+          "body": [
+            "Neutrik speakON connectors carry high-current amplifier power to passive speakers safely with zero exposed metal pins and a twist-to-lock latch (insert and twist clockwise until it clicks).",
+            "• NL4 (4 poles): Carries 2 independent amp channels — 1+/1− (Channel 1 or Low Freq) and 2+/2− (Channel 2 or High Freq / Bi-amp).",
+            "• NL8 (8 poles): Carries 4 full amplifier channels in a single heavy-gauge cable (1±, 2±, 3±, 4±). Greenstone's Martin Audio iK42 amplifiers use NL8 outputs (Ch 1–4) to feed the Main PA and Subwoofers cleanly!",
+            "Never substitute thin mic/instrument cable for speaker cable — speaker runs require thick 12 AWG / 2.5 mm² (or 4 mm² for subs) copper."
+          ],
+          "quickCheck": {
+            "q": "How many independent amplifier channels can a single NL8 speakON cable carry from a Martin Audio iK42?",
+            "options": ["4 channels (1±, 2±, 3±, 4±)", "1 channel only", "2 channels only", "8 stereo channels"],
+            "answer": 0,
+            "explain": "NL8 has 8 poles = 4 positive/negative pairs = 4 complete amplifier channels in one locking cable."
+          }
+        },
+        {
+          "id": "m14-turnarounds",
+          "title": "Turnarounds, Polarity Barrels & Y-Cables",
+          "diagram": "turnaround",
+          "body": [
+            "Every stage toolbox needs a few problem-solving adapters — know what each one does inside:",
+            "• XLR Male-to-Male & Female-to-Female Turnarounds: Wired straight through (1→1, 2→2, 3→3). Use a pair (one at stage, one at FOH) to reverse a snake channel's direction in an emergency.",
+            "• Polarity Reverse Barrel (Ø): Swaps Pin 2 ↔ Pin 3 (1→1, 2→3, 3→2) to physically flip polarity 180°.",
+            "• TRS Stereo → Dual TS Y-Cable: Splits Tip (Left) and Ring (Right) into two mono jacks. Essential when connecting an Allen & Heath ME-1 Phones output to a stereo wireless IEM transmitter (Shure PSM900 P9T) or a laptop 3.5mm output into a stereo DI!"
+          ]
+        },
+        {
+          "id": "m14-cat5",
+          "title": "Cat5e / Cat6 STP & EtherCon Wiring (T568B)",
+          "diagram": "cat5",
+          "body": [
+            "Modern church audio runs over Ethernet: Allen & Heath gigaACE (Surface ↔ MixRack), DX Expanders, ME-1 Personal Mixers (with PoE), Shure ULXD4Q control, and Dante!",
+            "Always wire straight-through T568B on BOTH ends: 1) Orange/White, 2) Orange, 3) Green/White, 4) Blue, 5) Blue/White, 6) Green, 7) Brown/White, 8) Brown.",
+            "Critical Pro-Audio Specs (from the Allen & Heath guides): Use tour-grade STRANDED STP (Shielded Twisted Pair) Cat5e or Cat6 with locking Neutrik EtherCon shells, bond the shield drain wire to the metal plug shell to prevent static dropouts, and never exceed 100 meters (330 ft) per hop."
+          ],
+          "quickCheck": {
+            "q": "Why does Allen & Heath specify Shielded (STP) Cat5e/Cat6 with metal-shell EtherCon plugs instead of cheap unshielded home Ethernet cables?",
+            "options": ["The shield drains electrostatic discharge (ESD) and blocks interference, while EtherCon locks physically so cables can't kick loose", "Unshielded cables only work in black and white", "STP cables carry 48V phantom power", "Home cables are limited to 1 meter"],
+            "answer": 0,
+            "explain": "Properly grounded STP cable prevents static pops/audio dropouts on gigaACE, DX, ME-1, and Dante runs."
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": null,
+      "staticQuestions": []
+    },
+    {
+      "id": "m2",
+      "order": 12,
+      "inviteOnly": true,
+      "title": "The Console (Allen & Heath dLive C3500)",
+      "icon": "SlidersHorizontal",
+      "summary": "Invite-only FOH track: Surface vs MixRack, finding channels fast, and phantom power — answered from the active channel list.",
+      "lessons": [
+        {
+          "id": "m2-surface",
+          "title": "Surface and MixRack (C3500 Architecture)",
+          "diagram": "dlive",
+          "body": [
+            "dLive is a distributed 96 kHz mixing system: the C3500 Surface at FOH (24 faders × 6 layers = 144 strips, twin 12\" touchscreens, 19 SoftKeys) is the network controller, while the CDM64 MixRack houses the XCVI audio engine and stage preamps.",
+            "A single Cat5e/6 gigaACE cable (up to 100 m) carries 300×300 channels of 96 kHz audio + control between Surface and MixRack. Factory default IPs: MixRack 192.168.1.70, Surface 192.168.1.71.",
+            "Strip LCD I/O codes: R-nn = MixRack, S-nn = Surface, Pn-nn = I/O Port (Dante), DXn-nn = DX Expander, FX-n = RackFX unit. Meter calibration: 0 dB meter = -18 dBFS (+18 dB headroom)."
+          ]
+        },
+        {
+          "id": "m2-stagebox",
+          "title": "Stage Box / MixRack (remedial review)",
+          "remedialFor": "m3",
+          "body": [
+            "Every stage source lands on a numbered MixRack socket. The console channel number and the socket number are NOT always the same.",
+            "Example from our list: Vox 1 is on console channel 36 but MixRack socket 21. KEREN is channel 40 on socket 25.",
+            "Always read across the row: Ch → Name → Rack/Device → Socket. The Rack/Device column tells you WHICH box the socket is on (MixRack, Surface, IO Port 1, DX 1/2, USB).",
+            "Stereo sources use two sockets (e.g. Keys / Roland Juno on MixRack 19 & 20)."
+          ]
+        },
+        {
+          "id": "m2-phantom",
+          "title": "Phantom power (48V)",
+          "body": [
+            "Condenser mics and active DI boxes need +48V phantom power from the console. Dynamic mics don't need it.",
+            "Wireless receivers, line outputs (VAD716) and Dante channels do NOT need phantom — the channel list shows '-' for these.",
+            "Check the 'Phantom (48V)' column before switching it on. Never hot-patch while phantom is live."
+          ]
+        }
+      ],
+      "exercises": ["surfaceMap"],
+      "remedial": null,
+      "staticQuestions": [
+        { "id": "m2.s.surface", "q": "On dLive, where is the audio actually processed?", "options": ["In the MixRack (CDM64)", "In the Surface faders", "In the wireless receivers", "In the amplifiers"], "answer": 0, "explain": "The MixRack is the processing engine; the Surface is the control interface.", "tags": ["console"] },
+        { "id": "m2.s.wirelessphantom", "q": "Does a wireless mic receiver output need phantom power?", "options": ["No", "Yes, always", "Only for vocals", "Only on stereo channels"], "answer": 0, "explain": "Wireless receivers output line level and are self-powered. Our channel list shows '-' for every Wireless Mic row.", "tags": ["phantom"] }
+      ]
+    },
+    {
+      "id": "m6",
+      "order": 13,
+      "inviteOnly": true,
+      "title": "Dante Audio Networking",
+      "icon": "Network",
+      "summary": "Invite-only advanced track: Dante over Ethernet, Mixrack IO Port 1, recording tie lines, clocking and latency.",
+      "lessons": [
+        {
+          "id": "m6-dante",
+          "title": "What is Dante?",
+          "body": [
+            "Dante sends many channels of audio over a standard Ethernet network. Devices are transmitters (TX) and receivers (RX); you 'subscribe' an RX channel to a TX channel in Dante Controller.",
+            "On our dLive the Dante card is 'Mixrack IO Port 1'. Playback tracks (TPerc, TPad, TMusic, Click, Cues…) arrive on IO Port 1 channels.",
+            "Dante Virtual Soundcard (DVS) is software that lets a computer send/receive Dante without hardware. A hardware interface is more robust for show-critical playback."
+          ]
+        },
+        {
+          "id": "m6-tie",
+          "title": "Recording via TIE lines",
+          "dataView": "tieLines",
+          "body": [
+            "TIE lines send sources straight to Dante outputs for multitrack recording, independent of the mix.",
+            "Example: Kick (MixRack 1) is tied to Mixrack IO Port 1 channel 1."
+          ]
+        },
+        {
+          "id": "m6-clock",
+          "title": "Clocking & latency",
+          "body": [
+            "Exactly ONE device should be the clock leader; every other device follows it. Two leaders, or mismatched sample rates, cause clicks and dropouts.",
+            "Dante latency is a buffer setting (e.g. 0.25, 0.5, 1, 2, 5 ms). Lower is faster but needs a cleaner network; more switch hops need more latency.",
+            "All devices that talk to each other must share the same sample rate (e.g. 48 kHz or 96 kHz)."
+          ]
+        }
+      ],
+      "exercises": ["dante"],
+      "remedial": { "moduleId": "m2", "lessonId": "m2-surface", "label": "Surface, MixRack & IO cards" },
+      "staticQuestions": [
+        { "id": "m6.s.leader", "q": "How many Dante clock leaders should a network have?", "options": ["Exactly one", "One per device", "Two for redundancy", "None"], "answer": 0, "explain": "One leader keeps every device sample-locked.", "tags": ["dante", "clock"] },
+        { "id": "m6.s.dvs", "q": "Dante Virtual Soundcard is…", "options": ["Software Dante for a computer", "A hardware stage box", "A wireless receiver", "A matrix bus"], "answer": 0, "explain": "DVS is a software driver; hardware interfaces are more robust for critical playback.", "tags": ["dante"] },
+        { "id": "m6.s.latency", "q": "You add more switch hops between devices and get dropouts. What helps?", "options": ["Increase Dante latency", "Decrease Dante latency", "Add a second clock leader", "Turn on phantom power"], "answer": 0, "explain": "Higher latency gives more buffer for network delay.", "tags": ["dante", "latency"] }
+      ]
+    },
+    {
+      "id": "m7",
+      "order": 14,
+      "inviteOnly": true,
+      "title": "Tracks & Ableton",
+      "icon": "Music",
+      "summary": "Invite-only advanced track: Click, cues and guide tracks — and keeping them out of the room and the stream.",
+      "lessons": [
+        {
+          "id": "m7-tracks",
+          "title": "Click, cues & guides",
+          "body": [
+            "Ableton plays stems (TPerc, TPad, TMusic, TGTR, TAC GT, T BV, T Bass) plus a Click and spoken Cues.",
+            "Click and Cues are for the band only. They must NEVER reach the MAIN PA, SUBS, SIDEFILL, FOYER, MothersRoom or the Terradek/ATEM stream.",
+            "Route Click to the drummer's IEM Aux only (or to whichever IEMs the MD asks for). Direct outs on Mixrack ME can also feed personal mixers."
+          ]
+        }
+      ],
+      "exercises": ["clickRouting"],
+      "remedial": { "moduleId": "m6", "lessonId": "m6-dante", "label": "Dante & IO Port 1" },
+      "staticQuestions": [
+        { "id": "m7.s.clickpa", "q": "Should the Click track ever be in the Main LR mix?", "options": ["No — band in-ears only", "Yes, quietly", "Only during worship", "Only on the stream"], "answer": 0, "explain": "Click and cues are monitor-only; the congregation and stream must never hear them.", "tags": ["tracks"] }
+      ]
+    }
+  ]
+}
