@@ -10,6 +10,10 @@ import SystemSetupExercise from './SystemSetupExercise';
 import Vd716KeysExercise from './Vd716KeysExercise';
 import TroubleshootingExercise from './TroubleshootingExercise';
 import SoundPhysicsLab from './SoundPhysicsLab';
+import EarTrainingLab from './EarTrainingLab';
+import LiveMixLab from './LiveMixLab';
+import MicAndSpeakerLab from './MicAndSpeakerLab';
+import CableWiringLab from './CableWiringLab';
 
 const MAP = {
   signalFlow: SignalFlowPuzzle,
@@ -24,6 +28,10 @@ const MAP = {
   vd716Keys: Vd716KeysExercise,
   troubleshoot: TroubleshootingExercise,
   soundPhysics: SoundPhysicsLab,
+  earTraining: EarTrainingLab,
+  liveMix: LiveMixLab,
+  micSpeakerLab: MicAndSpeakerLab,
+  cableWiring: CableWiringLab,
 };
 
 export default function ExerciseHost({ id }) {

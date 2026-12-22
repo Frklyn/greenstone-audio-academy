@@ -50,15 +50,16 @@
         },
         {
           "id": "m0-time",
-          "title": "Time Alignment",
+          "title": "Time Alignment, Haas Effect & Sub-to-Main Crossover",
           "body": [
-            "Because sound takes ~2.9 ms to travel every 1 meter, speakers placed at different physical depths (such as Main PA arrays, floor Subwoofers, Sidefills, or Delay speakers) will arrive at the congregation's ears at different times.",
-            "Time Alignment adds electronic delay (in milliseconds) to the closer speaker so acoustic waves from both speakers arrive IN PHASE at the same instant.",
-            "Result: tighter, punchier bass between Mains and Subs, clearer vocals, and zero smeared echoes. Formula: Delay (ms) = Distance (m) ÷ 0.343 (or roughly Distance in meters × 2.9 ms)."
+            "Because sound takes ~2.9 ms to travel every 1 meter (343 m/s), speakers placed at different physical depths (Main PA arrays, floor Subwoofers, Sidefills, or Delay speakers) arrive at the congregation's ears at different times.",
+            "Time Alignment adds electronic delay (ms) to the closer speaker so waves arrive IN PHASE. Formula: Delay (ms) = Distance (m) ÷ 0.343 (roughly Distance × 2.9 ms).",
+            "Haas (Precedence) Effect: Two arrivals within 1–35 ms fuse into one perceived sound localized to the FIRST-arriving source (past 35–40 ms you hear a distinct echo). Adding a +5 to +15 ms Haas offset to rear delay speakers keeps the congregation feeling like the voice is coming from the stage!",
+            "Sub-to-Main Polarity Flip Alignment: Run matched 4th-order Linkwitz-Riley (LR24, 24 dB/oct) crossover around 80–100 Hz. Invert sub polarity (180°), step delay in 0.5 ms increments until you hear the deepest cancellation null at crossover, then flip polarity back to 0° for tight, locked-in bass punch."
           ]
         }
       ],
-      "exercises": ["soundPhysics"],
+      "exercises": ["earTraining", "soundPhysics"],
       "remedial": null,
       "staticQuestions": [
         { "id": "m0.s.speed", "q": "Roughly how fast does sound travel through air at room temperature?", "options": ["~343 m/s (about 2.9 ms per meter)", "~3,430 m/s", "~34 m/s", "Instantaneously (speed of light)"], "answer": 0, "explain": "Sound travels at ~343 m/s, which equals roughly 2.9 milliseconds per meter.", "tags": ["physics"] },
@@ -101,7 +102,8 @@
             "Why does an Omnidirectional mic hear 360° while a Cardioid mic rejects sound from behind? It comes down to PHASE CANCELLATION inside the mic capsule!",
             "• Pressure Transducer (Omnidirectional): The back of the diaphragm is completely sealed. Air pressure changes push on the front equally from ANY direction — 360° pickup, zero proximity effect, but feeds back easily near monitors.",
             "• Pressure-Gradient Transducer (Cardioid / Supercardioid / Figure-8): Vents/ports behind the diaphragm let sound hit BOTH the front and back of the capsule. Acoustic labyrinths delay sound entering from the rear so that when sound comes from 180° behind a Cardioid mic, it hits the front and back IN PHASE at the same instant — pushing equally from both sides so the diaphragm doesn't move (total cancellation = the Null Point!).",
-            "• Proximity Effect: All directional (pressure-gradient) mics boost low frequencies when a singer gets within a few centimeters of the grille. That's why cupping a mic grille ruins the rear vents, turns a Cardioid mic into an Omni, and causes instant feedback!"
+            "• Proximity Effect: All directional (pressure-gradient) mics boost low frequencies when a singer gets within a few centimeters of the grille. That's why cupping a mic grille ruins the rear vents, turns a Cardioid mic into an Omni, and causes instant feedback!",
+            "• Inverse Square Law & NOM (Gain-Before-Feedback): Halving the distance from a singer's mouth to the mic adds +6 dB of direct signal — giving you +6 dB more Gain-Before-Feedback without touching EQ! Meanwhile, every doubling of Number of Open Mics (NOM) costs 3 dB of GBF — always mute unused mics!"
           ],
           "quickCheck": {
             "q": "What happens when a singer 'cups' their hand tightly over the lower half of a Cardioid vocal mic grille?",
@@ -111,7 +113,7 @@
           }
         }
       ],
-      "exercises": [],
+      "exercises": ["micSpeakerLab"],
       "remedial": { "moduleId": "m0", "lessonId": "m0-phase", "label": "Phase, Out-of-Phase Cancellation & Comb Filtering" },
       "staticQuestions": [
         { "id": "m12.s.dyn48", "q": "Does a standard Dynamic (moving-coil) microphone like an SM57 or SM58 require +48V phantom power?", "options": ["No — it generates voltage magnetically without external power", "Yes — it passes zero audio without +48V", "Only on stereo channels", "Only when connected to a passive speaker"], "answer": 0, "explain": "Dynamic mics generate their signal passively via electromagnetic induction (coil + magnet).", "tags": ["mics", "phantom"] },
@@ -249,7 +251,8 @@
             "• Line Arrays: Multiple cabinets stacked/flown in a vertical curve that couple acoustically to throw clear, even sound over long distances with less ceiling/floor bounce — ideal for wide or deep sanctuaries.",
             "• Subwoofers (SUBS): Dedicated low-frequency cabinets (30–100 Hz) that take the heavy bass load off the Main PA so vocals stay crystal clear. Fed from their own Matrix (MixRack 27–28) for independent control.",
             "• Stage Wedges & Sidefills (FrontMon / CHOIR Mon / SIDEFILL): Angled floor monitors or side-stage speakers built to project cleanly toward performers without washing into the congregation.",
-            "• Zone / Delay Speakers (FOYER / MothersRoom / OutsideS): Dedicated Matrix feeds delayed/leveled independently for lobbies, parents' rooms, and overflow spaces."
+            "• Zone / Delay Speakers (FOYER / MothersRoom / OutsideS): Dedicated Matrix feeds delayed/leveled independently for lobbies, parents' rooms, and overflow spaces.",
+            "• Mono vs. Stereo Live PA Rule: In most church sanctuaries, over 70% of seats sit outside the stereo sweet spot. Keep panning subtle (±20–30% max) or run dual-mono so attendees on the left side don't miss instruments panned hard right!"
           ],
           "quickCheck": {
             "q": "Why do we feed Subwoofers from their own Matrix (SUBS L/R) instead of letting Main PA tops handle all the 40 Hz bass?",
@@ -259,7 +262,7 @@
           }
         }
       ],
-      "exercises": [],
+      "exercises": ["micSpeakerLab"],
       "remedial": { "moduleId": "m0", "lessonId": "m0-time", "label": "Time Alignment" },
       "staticQuestions": [
         { "id": "m13.s.cable", "q": "What kind of cable connects a Martin Audio iK42 rack amplifier to passive Main PA speakers?", "options": ["Heavy-gauge speaker cable (NL4 / NL8 speakON)", "Standard thin XLR microphone cable", "Unbalanced guitar TS cable", "USB cable"], "answer": 0, "explain": "Amplifier-to-speaker runs carry high current and must use heavy-gauge speaker cable (NL4/NL8 speakON), never mic or instrument cable.", "tags": ["speakers"] },
@@ -330,8 +333,8 @@
             "Compression automatically turns down the loudest peaks of a signal so the overall level stays steady and present in the mix without constantly riding faders.",
             "• Threshold: The volume level where the compressor wakes up and starts turning the signal down.",
             "• Ratio: How aggressively it clamps down above Threshold (e.g. 4:1 means 4 dB over threshold becomes 1 dB out; 10:1+ acts as a Limiter).",
-            "• Attack: How fast it reacts. Fast attack (1–5 ms) catches sharp vocal peaks/snare transients; slower attack (15–30 ms) lets drum punch through before clamping.",
-            "• Release: How quickly it returns to normal after the loud note ends. Too fast causes audible 'pumping'; too slow holds the next quiet word down."
+            "• Attack: How fast it reacts. For live vocals, start at 10–15 ms so crisp 'T/K/P' consonants pass through cleanly (<2 ms dulls vocals); for drums, 15–30 ms preserves stick punch.",
+            "• Release: How quickly it returns to normal (40–80 ms starting point for live vocals — fast enough to recover between syllables without pumping). Aim for 3–6 dB Gain Reduction on chorus peaks, and level-match Make-Up Gain (+2 to +4 dB) carefully so you don't trigger stage feedback!"
           ],
           "quickCheck": {
             "q": "You want a snare drum's initial crack/punch to come through BEFORE the compressor clamps down on the ring. What Attack setting should you choose?",
@@ -350,7 +353,7 @@
           ]
         }
       ],
-      "exercises": [],
+      "exercises": ["liveMix"],
       "remedial": { "moduleId": "m1", "lessonId": "m1-gain", "label": "Gain staging" },
       "staticQuestions": [
         { "id": "m11.s.gainwhy", "q": "Why is proper gain structure critical before you start mixing?", "options": ["It maximizes signal-to-noise ratio, prevents clipping, and lets compressors/gates and pre-fader IEMs work predictably", "It automatically pans all instruments", "It replaces the need for a PA system", "It turns off phantom power"], "answer": 0, "explain": "Healthy gain structure (-18 dBFS nominal) avoids noise and clipping while ensuring dynamics processors and pre-fader monitor sends behave consistently.", "tags": ["gain"] },
@@ -585,7 +588,8 @@
             "HUM / BUZZ ON KEYS OR BASS: Toggle the Ground Lift switch on the DI box. Never tape over a power plug's safety earth pin!",
             "FEEDBACK ON STAGE: Pull down the offending mic's Aux send to FrontMon/CHOIR Mon (or lower Main fader slightly), check mic-to-wedge angle, and engage HPF.",
             "WIRELESS MIC DEAD: Check transmitter battery & mute switch (Vox 1 and VOX TB are switched mics!), then check RF & AF meters on the Shure ULXD4Q in Rack 2.",
-            "CLICK HEARD IN PA OR LIVESTREAM: Immediately unassign Ch 34 (Click) / Ch 35 (Cues) from Main LR and check Terradek/ATEM matrix sends."
+            "CLICK HEARD IN PA OR LIVESTREAM: Immediately unassign Ch 34 (Click) / Ch 35 (Cues) from Main LR and check Terradek/ATEM matrix sends.",
+            "FIELD CABLE RULE (SWAP & ISOLATE + WIGGLE TEST): Never repair a crackling cable mid-service! Immediately swap with a known-good spare, tape/label the suspect cable ('BAD — Crackle'), and remove it from rotation. During setup, gently flex cables at both connector strain reliefs under low gain to expose hidden cold solder joints."
           ]
         }
       ],
@@ -685,7 +689,7 @@
           }
         }
       ],
-      "exercises": [],
+      "exercises": ["cableWiring"],
       "remedial": null,
       "staticQuestions": []
     },
