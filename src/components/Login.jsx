@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Headphones, Shield, User } from 'lucide-react';
 import { useStore } from '../lib/store';
 
-export default function Login() {
+export default function Login({ onOpenLegal }) {
   const store = useStore();
   const [mode, setMode] = useState('volunteer');
   const [name, setName] = useState('');
@@ -89,6 +89,14 @@ export default function Login() {
           {err && <p className="mt-4 border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">{err}</p>}
 
           <button className="btn-primary mt-6 w-full">Enter Academy</button>
+
+          {onOpenLegal && (
+            <div className="mt-6 flex flex-wrap justify-center gap-4 border-t border-white/10 pt-4 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+              <button type="button" onClick={() => onOpenLegal('terms')} className="hover:text-white">Terms</button>
+              <button type="button" onClick={() => onOpenLegal('privacy')} className="hover:text-white">Privacy</button>
+              <button type="button" onClick={() => onOpenLegal('cookies')} className="hover:text-white">Cookies</button>
+            </div>
+          )}
         </motion.form>
       </div>
     </div>

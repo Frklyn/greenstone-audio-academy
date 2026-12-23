@@ -379,6 +379,15 @@ export default function MultitrackMixLab() {
         </div>
       </div>
 
+      {/* Prominent Educational Use & Non-Ownership Notice */}
+      <Note tone="info">
+        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Educational Use Only · Third-Party Audio Notice</div>
+        <p className="mt-1 text-xs text-neutral-300">
+          Greenstone Audio Academy <strong>does not own</strong> these multitrack recordings. This raw multitrack excerpt from Mike Senior’s <em>“Mystery”</em> (100 BPM) is used strictly for non-commercial educational training via{' '}
+          <a href="https://www.cambridge-mt.com" target="_blank" rel="noreferrer" className="underline text-white">cambridge-mt.com</a>. Do not redistribute or use commercially without express permission from the copyright holders.
+        </p>
+      </Note>
+
       {/* Transport & Master Meter */}
       <div className="border border-white/15 bg-black p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
