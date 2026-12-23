@@ -14,6 +14,7 @@ import EarTrainingLab from './EarTrainingLab';
 import LiveMixLab from './LiveMixLab';
 import MicAndSpeakerLab from './MicAndSpeakerLab';
 import CableWiringLab from './CableWiringLab';
+import MultitrackMixLab from './MultitrackMixLab';
 
 const MAP = {
   signalFlow: SignalFlowPuzzle,
@@ -32,6 +33,7 @@ const MAP = {
   liveMix: LiveMixLab,
   micSpeakerLab: MicAndSpeakerLab,
   cableWiring: CableWiringLab,
+  multitrackMix: MultitrackMixLab,
 };
 
 export default function ExerciseHost({ id }) {

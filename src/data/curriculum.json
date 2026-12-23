@@ -353,7 +353,7 @@
           ]
         }
       ],
-      "exercises": ["liveMix"],
+      "exercises": ["multitrackMix", "liveMix"],
       "remedial": { "moduleId": "m1", "lessonId": "m1-gain", "label": "Gain staging" },
       "staticQuestions": [
         { "id": "m11.s.gainwhy", "q": "Why is proper gain structure critical before you start mixing?", "options": ["It maximizes signal-to-noise ratio, prevents clipping, and lets compressors/gates and pre-fader IEMs work predictably", "It automatically pans all instruments", "It replaces the need for a PA system", "It turns off phantom power"], "answer": 0, "explain": "Healthy gain structure (-18 dBFS nominal) avoids noise and clipping while ensuring dynamics processors and pre-fader monitor sends behave consistently.", "tags": ["gain"] },
