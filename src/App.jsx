@@ -54,9 +54,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-white/15 bg-black text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 sm:px-6 lg:h-20 lg:flex-nowrap lg:py-0">
           <button onClick={() => setView({ name: 'home' })} className="flex shrink-0 items-center gap-3 text-left">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-white/80 bg-white text-black">
-              <Headphones className="h-4 w-4" />
-            </div>
+            <img src="./logo.png" alt="Greenstone Audio Academy" className="h-10 w-10 object-contain" />
             <div className="leading-none">
               <div className="text-xs font-semibold uppercase tracking-[0.28em]">Greenstone</div>
               <div className="mt-1 text-[10px] uppercase tracking-[0.3em] text-white/60">Audio Academy</div>

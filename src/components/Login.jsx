@@ -25,9 +25,7 @@ export default function Login({ onOpenLegal }) {
       {/* Left black editorial brand panel */}
       <div className="flex flex-col justify-between border-b border-white/15 bg-black p-8 sm:p-14 lg:border-b-0 lg:border-r">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-full border border-white bg-white text-black">
-            <Headphones className="h-5 w-5" />
-          </div>
+          <img src="./logo.png" alt="Greenstone Audio Academy" className="h-11 w-11 object-contain" />
           <span className="text-xs font-semibold uppercase tracking-[0.3em]">Greenstone</span>
         </div>
 
