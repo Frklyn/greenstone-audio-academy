@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Play, Pause, Square, RotateCcw, CheckCircle2, SlidersHorizontal, Volume2, Loader2, Repeat } from 'lucide-react';
+import {
+  Play,
+  Pause,
+  Square,
+  RotateCcw,
+  CheckCircle2,
+  SlidersHorizontal,
+  Volume2,
+  Loader2,
+  Repeat,
+  Activity,
+  Sparkles,
+} from 'lucide-react';
 import { useStore } from '../../lib/store';
 import { Badge, Note } from '../ui';
+import { fmtHz } from '../../lib/dspMath';
+import { BAND_COLORS, CompressorCurveGraph, ParametricEqGraph } from './DspVisuals';
 
 const STEMS = [
   { id: 'kick', name: 'Kick', file: '01_Kick.mp3', color: '#ef4444', group: 'drums' },
@@ -17,6 +31,29 @@ const STEMS = [
   { id: 'highbv', name: 'High BVs', file: '11_HighBVs.mp3', color: '#4f86e8', group: 'vox' },
 ];
 
+function makeDefaultEq() {
+  return {
+    lf: { type: 'lowshelf', freq: 100, gain: 0, q: 0.8 },
+    lmf: { type: 'peaking', freq: 350, gain: 0, q: 1.4 },
+    hmf: { type: 'peaking', freq: 2500, gain: 0, q: 1.4 },
+    hf: { type: 'highshelf', freq: 8000, gain: 0, q: 0.8 },
+  };
+}
+
+const COMP_PRESETS = [
+  { label: 'Vocal', thresh: -18, ratio: 4, attack: 12, release: 70, knee: 6, makeup: 3 },
+  { label: 'Drum Punch', thresh: -16, ratio: 5, attack: 25, release: 90, knee: 3, makeup: 2 },
+  { label: 'Bass Glue', thresh: -20, ratio: 4, attack: 15, release: 120, knee: 6, makeup: 3 },
+  { label: 'Limiter', thresh: -10, ratio: 12, attack: 1, release: 60, knee: 0, makeup: 0 },
+];
+
+const BAND_META = [
+  { key: 'lf', num: '1', label: 'LF (Low)', minHz: 30, maxHz: 400, stepHz: 5, toggleType: 'lowshelf' },
+  { key: 'lmf', num: '2', label: 'LMF (Low-Mid)', minHz: 120, maxHz: 2000, stepHz: 10, toggleType: null },
+  { key: 'hmf', num: '3', label: 'HMF (High-Mid)', minHz: 500, maxHz: 8000, stepHz: 50, toggleType: null },
+  { key: 'hf', num: '4', label: 'HF (High)', minHz: 2000, maxHz: 16000, stepHz: 100, toggleType: 'highshelf' },
+];
+
 // Intentionally flawed rough mix so volunteers have a real mixing problem to solve
 function makeRoughMix() {
   const map = {};
@@ -28,13 +65,15 @@ function makeRoughMix() {
       solo: false,
       hpfOn: false,
       hpfFreq: 100,
-      eqLow: 0,
-      eqMidFreq: 400,
-      eqMidGain: 0,
-      eqHigh: 0,
+      eqOn: true,
+      eq: makeDefaultEq(),
       compOn: false,
       compThresh: -18,
       compRatio: 4,
+      compAttack: 12,
+      compRelease: 80,
+      compKnee: 6,
+      compMakeup: 0,
     };
   });
   // Messy rough mix defaults: Bass panned off-center, Lead Vox buried, BVs & Hat too loud, no HPFs
@@ -64,13 +103,15 @@ export default function MultitrackMixLab() {
   const store = useStore();
   const [channels, setChannels] = useState(() => makeRoughMix());
   const [selectedId, setSelectedId] = useState('leadvox');
-  const [masterDb, setMasterDb] = useState(-3);
+  const [activeBand, setActiveBand] = useState('lmf');
+  const [masterDb, setMasterDb] = useState(0);
   const [loop, setLoop] = useState(true);
 
   const [loading, setLoading] = useState(false);
   const [loadedCount, setLoadedCount] = useState(0);
   const [ready, setReady] = useState(false);
   const [loadErr, setLoadErr] = useState('');
+  const [audioState, setAudioState] = useState('idle');
 
   const [playing, setPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -87,66 +128,23 @@ export default function MultitrackMixLab() {
   const analyserRef = useRef(null);
   const startTimeRef = useRef(0);
   const offsetRef = useRef(0);
+  const durationRef = useRef(0);
   const rafRef = useRef(null);
   const channelsRef = useRef(channels);
   const selectedIdRef = useRef(selectedId);
-  const playingRef = useRef(playing);
+  const playingRef = useRef(false);
   const loopRef = useRef(loop);
 
   channelsRef.current = channels;
   selectedIdRef.current = selectedId;
-  playingRef.current = playing;
   loopRef.current = loop;
 
-  // Apply channel parameters to live Web Audio nodes
-  const syncAudioNodes = (chs, mDb) => {
-    const ctx = ctxRef.current;
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const anySolo = Object.values(chs).some((c) => c.solo);
-
-    if (masterGainRef.current) {
-      masterGainRef.current.gain.setTargetAtTime(dbToLin(mDb), now, 0.02);
-    }
-
-    STEMS.forEach((s) => {
-      const n = nodesRef.current[s.id];
-      const c = chs[s.id];
-      if (!n || !c) return;
-      const audible = !c.mute && (!anySolo || c.solo);
-      n.gain.gain.setTargetAtTime(audible ? dbToLin(c.gainDb) : 0, now, 0.02);
-      n.pan.pan.setTargetAtTime(c.pan / 100, now, 0.02);
-      n.hpf.frequency.setTargetAtTime(c.hpfOn ? c.hpfFreq : 10, now, 0.02);
-      n.eqLow.gain.setTargetAtTime(c.eqLow, now, 0.02);
-      n.eqMid.frequency.setTargetAtTime(c.eqMidFreq, now, 0.02);
-      n.eqMid.gain.setTargetAtTime(c.eqMidGain, now, 0.02);
-      n.eqHigh.gain.setTargetAtTime(c.eqHigh, now, 0.02);
-      n.comp.threshold.setTargetAtTime(c.compOn ? c.compThresh : 0, now, 0.02);
-      n.comp.ratio.setTargetAtTime(c.compOn ? c.compRatio : 1, now, 0.02);
-    });
-  };
-
-  useEffect(() => {
-    syncAudioNodes(channels, masterDb);
-  }, [channels, masterDb]);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      sourcesRef.current.forEach((src) => { try { src.stop(); } catch {} });
-      if (ctxRef.current) { try { ctxRef.current.close(); } catch {} }
-    };
-  }, []);
-
-  const loadStems = async () => {
-    if (loading || ready) return;
-    setLoading(true);
-    setLoadErr('');
-    setLoadedCount(0);
-    try {
+  // Ensure AudioContext exists and is unlocked synchronously inside a user click gesture
+  const ensureAudioContext = () => {
+    let ctx = ctxRef.current;
+    if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
+      ctx = new AudioCtx();
       ctxRef.current = ctx;
 
       const masterGain = ctx.createGain();
@@ -158,86 +156,220 @@ export default function MultitrackMixLab() {
       masterGainRef.current = masterGain;
       analyserRef.current = analyser;
 
-      // Build persistent per-channel DSP chains
-      STEMS.forEach((s) => {
-        const hpf = ctx.createBiquadFilter();
-        hpf.type = 'highpass';
-        hpf.Q.value = 0.7;
-
-        const eqLow = ctx.createBiquadFilter();
-        eqLow.type = 'lowshelf';
-        eqLow.frequency.value = 100;
-
-        const eqMid = ctx.createBiquadFilter();
-        eqMid.type = 'peaking';
-        eqMid.Q.value = 1.4;
-
-        const eqHigh = ctx.createBiquadFilter();
-        eqHigh.type = 'highshelf';
-        eqHigh.frequency.value = 8000;
-
-        const comp = ctx.createDynamicsCompressor();
-        comp.attack.value = 0.012;
-        comp.release.value = 0.06;
-        comp.knee.value = 6;
-
-        const gain = ctx.createGain();
-        const pan = ctx.createStereoPanner();
-
-        hpf.connect(eqLow);
-        eqLow.connect(eqMid);
-        eqMid.connect(eqHigh);
-        eqHigh.connect(comp);
-        comp.connect(gain);
-        gain.connect(pan);
-        pan.connect(masterGain);
-
-        nodesRef.current[s.id] = { hpf, eqLow, eqMid, eqHigh, comp, gain, pan };
-      });
-
-      let count = 0;
-      let maxDur = 0;
-      await Promise.all(
-        STEMS.map(async (s) => {
-          const res = await fetch(`./stems/mystery/${s.file}`);
-          if (!res.ok) throw new Error(`Failed to load ${s.file} (HTTP ${res.status})`);
-          const arr = await res.arrayBuffer();
-          const buf = await ctx.decodeAudioData(arr);
-          buffersRef.current[s.id] = buf;
-          if (buf.duration > maxDur) maxDur = buf.duration;
-          count++;
-          setLoadedCount(count);
-        }),
-      );
-
-      setDuration(maxDur);
-      syncAudioNodes(channelsRef.current, masterDb);
-      setReady(true);
-    } catch (err) {
-      setLoadErr(String(err.message || err));
-    } finally {
-      setLoading(false);
+      ctx.onstatechange = () => {
+        setAudioState(ctx.state);
+      };
     }
+
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+
+    // Play a 1-sample silent buffer to guarantee unlock on Safari/iOS/macOS
+    try {
+      const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+      const src = ctx.createBufferSource();
+      src.buffer = silent;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      /* noop */
+    }
+
+    setAudioState(ctx.state);
+    return ctx;
+  };
+
+  // Play a short 440 Hz chime so the user can verify browser audio output immediately
+  const playTestTone = async () => {
+    const ctx = ensureAudioContext();
+    if (ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        /* noop */
+      }
+    }
+    setAudioState(ctx.state);
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(440, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.18, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.46);
+  };
+
+  const applyChannelToNodes = (ctx, n, c, anySolo, immediate = false) => {
+    const now = ctx.currentTime;
+    const setP = (param, val) => {
+      if (immediate) {
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(val, now);
+      } else {
+        param.setTargetAtTime(val, now, 0.02);
+      }
+    };
+
+    const audible = !c.mute && (!anySolo || c.solo);
+    setP(n.gain.gain, audible ? dbToLin(c.gainDb) : 0);
+    setP(n.pan.pan, Math.max(-1, Math.min(1, c.pan / 100)));
+
+    // HPF
+    setP(n.hpf.frequency, c.hpfOn ? c.hpfFreq : 10);
+
+    // 4-Band Parametric EQ
+    const bands = [
+      { node: n.eqLf, cfg: c.eq.lf },
+      { node: n.eqLmf, cfg: c.eq.lmf },
+      { node: n.eqHmf, cfg: c.eq.hmf },
+      { node: n.eqHf, cfg: c.eq.hf },
+    ];
+    bands.forEach(({ node, cfg }) => {
+      if (node.type !== cfg.type) node.type = cfg.type;
+      setP(node.frequency, cfg.freq);
+      setP(node.Q, cfg.q);
+      setP(node.gain, c.eqOn ? cfg.gain : 0);
+    });
+
+    // Detailed Compressor + Makeup Gain
+    setP(n.comp.threshold, c.compOn ? c.compThresh : 0);
+    setP(n.comp.ratio, c.compOn ? c.compRatio : 1);
+    setP(n.comp.attack, Math.max(0.0005, c.compAttack / 1000));
+    setP(n.comp.release, Math.max(0.01, c.compRelease / 1000));
+    setP(n.comp.knee, c.compOn ? c.compKnee : 0);
+    setP(n.compMakeup.gain, c.compOn ? dbToLin(c.compMakeup) : 1);
+  };
+
+  const syncAudioNodes = (chs, mDb, immediate = false) => {
+    const ctx = ctxRef.current;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const anySolo = Object.values(chs).some((c) => c.solo);
+
+    if (masterGainRef.current) {
+      if (immediate) {
+        masterGainRef.current.gain.cancelScheduledValues(now);
+        masterGainRef.current.gain.setValueAtTime(dbToLin(mDb), now);
+      } else {
+        masterGainRef.current.gain.setTargetAtTime(dbToLin(mDb), now, 0.02);
+      }
+    }
+
+    STEMS.forEach((s) => {
+      const n = nodesRef.current[s.id];
+      const c = chs[s.id];
+      if (!n || !c) return;
+      applyChannelToNodes(ctx, n, c, anySolo, immediate);
+    });
+  };
+
+  useEffect(() => {
+    syncAudioNodes(channels, masterDb, false);
+  }, [channels, masterDb]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      playingRef.current = false;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      sourcesRef.current.forEach((src) => {
+        try {
+          src.stop();
+        } catch {
+          /* noop */
+        }
+      });
+      if (ctxRef.current) {
+        try {
+          ctxRef.current.close();
+        } catch {
+          /* noop */
+        }
+      }
+    };
+  }, []);
+
+  const buildChannelChains = (ctx) => {
+    if (Object.keys(nodesRef.current).length === STEMS.length) return;
+    const masterGain = masterGainRef.current;
+
+    STEMS.forEach((s) => {
+      const hpf = ctx.createBiquadFilter();
+      hpf.type = 'highpass';
+      hpf.Q.value = 0.707;
+
+      const eqLf = ctx.createBiquadFilter();
+      eqLf.type = 'lowshelf';
+      const eqLmf = ctx.createBiquadFilter();
+      eqLmf.type = 'peaking';
+      const eqHmf = ctx.createBiquadFilter();
+      eqHmf.type = 'peaking';
+      const eqHf = ctx.createBiquadFilter();
+      eqHf.type = 'highshelf';
+
+      const comp = ctx.createDynamicsCompressor();
+      const compMakeup = ctx.createGain();
+      const gain = ctx.createGain();
+      const pan = ctx.createStereoPanner();
+
+      hpf.connect(eqLf);
+      eqLf.connect(eqLmf);
+      eqLmf.connect(eqHmf);
+      eqHmf.connect(eqHf);
+      eqHf.connect(comp);
+      comp.connect(compMakeup);
+      compMakeup.connect(gain);
+      gain.connect(pan);
+      pan.connect(masterGain);
+
+      nodesRef.current[s.id] = { hpf, eqLf, eqLmf, eqHmf, eqHf, comp, compMakeup, gain, pan };
+    });
   };
 
   const stopSources = () => {
     sourcesRef.current.forEach((src) => {
-      try { src.onended = null; src.stop(); src.disconnect(); } catch {}
+      try {
+        src.onended = null;
+        src.stop();
+        src.disconnect();
+      } catch {
+        /* noop */
+      }
     });
     sourcesRef.current = [];
   };
 
   const startPlayback = async (fromOffset = offsetRef.current) => {
-    if (!ready) await loadStems();
-    const ctx = ctxRef.current;
-    if (!ctx || !Object.keys(buffersRef.current).length) return;
-    if (ctx.state === 'suspended') await ctx.resume();
+    const ctx = ensureAudioContext();
+    if (!Object.keys(buffersRef.current).length) {
+      const ok = await loadStems(true);
+      if (!ok) return;
+      return;
+    }
+
+    if (ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        /* noop */
+      }
+    }
+    setAudioState(ctx.state);
 
     stopSources();
-    const safeOffset = Math.max(0, Math.min(fromOffset, Math.max(0, duration - 0.1)));
-    const startAt = ctx.currentTime + 0.05;
+    const dur = durationRef.current || 1;
+    const safeOffset = Math.max(0, Math.min(fromOffset, Math.max(0, dur - 0.1)));
+    const startAt = ctx.currentTime + 0.04;
     startTimeRef.current = startAt - safeOffset;
     offsetRef.current = safeOffset;
+
+    syncAudioNodes(channelsRef.current, masterDb, true);
 
     const newSources = STEMS.map((s) => {
       const src = ctx.createBufferSource();
@@ -248,22 +380,28 @@ export default function MultitrackMixLab() {
       return src;
     });
     sourcesRef.current = newSources;
+
+    // Set ref synchronously BEFORE starting requestAnimationFrame loop
+    playingRef.current = true;
     setPlaying(true);
 
     const dataArr = new Uint8Array(analyserRef.current.frequencyBinCount);
     const tick = () => {
       if (!playingRef.current || !ctxRef.current) return;
-      const elapsed = ctxRef.current.currentTime - startTimeRef.current;
-      const dur = duration || 1;
-      if (!loopRef.current && elapsed >= dur) {
+      const elapsed = Math.max(0, ctxRef.current.currentTime - startTimeRef.current);
+      const totalDur = durationRef.current || 1;
+
+      if (!loopRef.current && elapsed >= totalDur) {
         stopSources();
         offsetRef.current = 0;
+        playingRef.current = false;
         setPosition(0);
         setPlaying(false);
         setMasterMeter(0);
+        setSelectedGr(0);
         return;
       }
-      setPosition(loopRef.current ? elapsed % dur : elapsed);
+      setPosition(loopRef.current ? elapsed % totalDur : elapsed);
 
       // Master meter
       analyserRef.current.getByteTimeDomainData(dataArr);
@@ -272,7 +410,7 @@ export default function MultitrackMixLab() {
         const v = Math.abs(dataArr[i] - 128) / 128;
         if (v > peak) peak = v;
       }
-      setMasterMeter(Math.min(100, Math.round(peak * 140)));
+      setMasterMeter(Math.min(100, Math.round(peak * 165)));
 
       // Selected channel GR
       const selNode = nodesRef.current[selectedIdRef.current];
@@ -285,12 +423,62 @@ export default function MultitrackMixLab() {
     rafRef.current = requestAnimationFrame(tick);
   };
 
+  const loadStems = async (autoPlay = true) => {
+    if (loading) return false;
+    if (ready) {
+      if (autoPlay) startPlayback(offsetRef.current);
+      return true;
+    }
+
+    // Unlock AudioContext immediately inside the click gesture
+    const ctx = ensureAudioContext();
+    buildChannelChains(ctx);
+
+    setLoading(true);
+    setLoadErr('');
+    setLoadedCount(0);
+    try {
+      let count = 0;
+      let maxDur = 0;
+      await Promise.all(
+        STEMS.map(async (s) => {
+          const url = new URL(`stems/mystery/${s.file}`, window.location.href).href;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`Failed to load ${s.file} (HTTP ${res.status})`);
+          const arr = await res.arrayBuffer();
+          const buf = await ctx.decodeAudioData(arr);
+          buffersRef.current[s.id] = buf;
+          if (buf.duration > maxDur) maxDur = buf.duration;
+          count++;
+          setLoadedCount(count);
+        }),
+      );
+
+      durationRef.current = maxDur;
+      setDuration(maxDur);
+      syncAudioNodes(channelsRef.current, masterDb, true);
+      setReady(true);
+      setLoading(false);
+
+      if (autoPlay) {
+        await startPlayback(0);
+      }
+      return true;
+    } catch (err) {
+      setLoadErr(String(err.message || err));
+      setLoading(false);
+      return false;
+    }
+  };
+
   const pausePlayback = () => {
-    if (!playing) return;
-    if (ctxRef.current && duration) {
-      offsetRef.current = (ctxRef.current.currentTime - startTimeRef.current) % duration;
+    if (!playingRef.current) return;
+    const dur = durationRef.current || 1;
+    if (ctxRef.current) {
+      offsetRef.current = Math.max(0, (ctxRef.current.currentTime - startTimeRef.current) % dur);
     }
     stopSources();
+    playingRef.current = false;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     setPlaying(false);
     setMasterMeter(0);
@@ -299,6 +487,7 @@ export default function MultitrackMixLab() {
 
   const stopPlayback = () => {
     stopSources();
+    playingRef.current = false;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     offsetRef.current = 0;
     setPosition(0);
@@ -310,12 +499,42 @@ export default function MultitrackMixLab() {
   const seek = (sec) => {
     offsetRef.current = sec;
     setPosition(sec);
-    if (playing) startPlayback(sec);
+    if (playingRef.current) startPlayback(sec);
   };
 
   const updateCh = (id, patch) => {
     setChannels((prev) => ({ ...prev, [id]: { ...prev[id], ...patch } }));
     setGrade(null);
+  };
+
+  const updateEqBand = (id, bandKey, patch) => {
+    setChannels((prev) => ({
+      ...prev,
+      [id]: {
+        ...prev[id],
+        eq: {
+          ...prev[id].eq,
+          [bandKey]: { ...prev[id].eq[bandKey], ...patch },
+        },
+      },
+    }));
+    setGrade(null);
+  };
+
+  const resetChannelEq = (id) => {
+    updateCh(id, { eq: makeDefaultEq(), eqOn: true });
+  };
+
+  const applyCompPreset = (id, p) => {
+    updateCh(id, {
+      compOn: true,
+      compThresh: p.thresh,
+      compRatio: p.ratio,
+      compAttack: p.attack,
+      compRelease: p.release,
+      compKnee: p.knee,
+      compMakeup: p.makeup,
+    });
   };
 
   const checkMix = () => {
@@ -339,7 +558,7 @@ export default function MultitrackMixLab() {
       {
         label: 'Lead Vocal Presence & Compression (Lead Vox louder than BVs with Compressor ON)',
         ok: !c.leadvox.mute && c.leadvox.gainDb >= -4 && c.leadvox.gainDb >= c.lowbv.gainDb && c.leadvox.gainDb >= c.highbv.gainDb && c.leadvox.compOn,
-        tip: 'Bring Lead Vox up above the backing vocals and engage its Compressor (e.g. 3:1–4:1, Threshold −18 dB).',
+        tip: 'Bring Lead Vox up above the backing vocals and engage its Compressor (e.g. 3:1–4:1, Threshold −18 dB, Attack 10–15 ms).',
       },
       {
         label: 'Clean Headroom (Master fader ≤ 0 dB)',
@@ -355,6 +574,7 @@ export default function MultitrackMixLab() {
 
   const selStem = STEMS.find((s) => s.id === selectedId) || STEMS[0];
   const sel = channels[selectedId];
+  const selEqActive = Object.values(sel.eq).some((b) => Math.abs(b.gain) >= 0.5);
 
   return (
     <div className="card space-y-5 p-5">
@@ -363,14 +583,17 @@ export default function MultitrackMixLab() {
           <div className="flex flex-wrap items-center gap-2">
             <SlidersHorizontal className="h-5 w-5 text-white" />
             <h3 className="text-lg font-semibold">Live Multitrack Mixing Desk — “Mystery” (11 Real Stems)</h3>
-            <Badge>100 BPM · Web Audio DSP</Badge>
+            <Badge>100 BPM · 4-Band Parametric EQ &amp; Dynamics</Badge>
           </div>
           <p className="mt-1 text-sm text-neutral-400">
-            Practice real FOH mixing on 11 synchronized stems! Fix the messy rough mix using Faders, Panning, HPF, 3-Band EQ, and Compression, then click <strong>Check My Mix</strong>.
+            Practice real FOH mixing on 11 synchronized stems. Shape every channel with HPF, a visual 4-Band Parametric EQ, and a full Compressor with live Gain Reduction, then click <strong>Check My Mix</strong>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-ghost !py-1.5 text-xs" onClick={() => { setChannels(makeRoughMix()); setMasterDb(-3); setGrade(null); }}>
+          <button type="button" className="btn-ghost !py-1.5 text-xs" onClick={playTestTone} title="Play a short 440 Hz tone to verify browser audio output">
+            <Volume2 className="h-3.5 w-3.5" /> Test Audio
+          </button>
+          <button type="button" className="btn-ghost !py-1.5 text-xs" onClick={() => { setChannels(makeRoughMix()); setMasterDb(0); setGrade(null); }}>
             <RotateCcw className="h-3.5 w-3.5" /> Reset Rough Mix
           </button>
           <button type="button" className="btn-primary !py-1.5 text-xs" onClick={checkMix}>
@@ -392,16 +615,26 @@ export default function MultitrackMixLab() {
       <div className="border border-white/15 bg-black p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           {!ready ? (
-            <button type="button" disabled={loading} onClick={async () => { await loadStems(); }} className="btn-primary">
-              {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Loading Stems ({loadedCount}/{STEMS.length})…</> : <><Play className="h-4 w-4" /> Load 11 Stems (~8 MB)</>}
+            <button type="button" disabled={loading} onClick={() => loadStems(true)} className="btn-primary">
+              {loading ? (
+                <><Loader2 className="h-4 w-4 animate-spin" /> Loading Stems ({loadedCount}/{STEMS.length})…</>
+              ) : (
+                <><Play className="h-4 w-4" /> Load &amp; Play 11 Stems (~8 MB)</>
+              )}
             </button>
           ) : (
             <>
               <button type="button" onClick={() => (playing ? pausePlayback() : startPlayback())} className="btn-primary !px-4">
                 {playing ? <><Pause className="h-4 w-4" /> Pause</> : <><Play className="h-4 w-4" /> Play</>}
               </button>
-              <button type="button" onClick={stopPlayback} className="btn-ghost !px-3"><Square className="h-4 w-4" /></button>
-              <button type="button" onClick={() => setLoop((l) => !l)} className={`border px-3 py-2 text-xs uppercase tracking-[0.15em] ${loop ? 'border-white bg-white text-black font-semibold' : 'border-white/25 text-neutral-400'}`}>
+              <button type="button" onClick={stopPlayback} className="btn-ghost !px-3" title="Stop">
+                <Square className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLoop((l) => !l)}
+                className={`border px-3 py-2 text-xs uppercase tracking-[0.15em] ${loop ? 'border-white bg-white text-black font-semibold' : 'border-white/25 text-neutral-400'}`}
+              >
                 <Repeat className="inline h-3.5 w-3.5 mr-1" /> Loop
               </button>
             </>
@@ -436,6 +669,18 @@ export default function MultitrackMixLab() {
             </div>
           </div>
         </div>
+
+        {/* Audio engine status bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-neutral-500">
+          <div className="flex items-center gap-2">
+            <span className={`inline-block h-2 w-2 ${audioState === 'running' ? 'bg-emerald-400' : audioState === 'suspended' ? 'bg-amber-400' : 'bg-neutral-600'}`} />
+            <span className="font-mono uppercase tracking-[0.14em]">
+              Audio Engine: {audioState === 'running' ? `Running${ctxRef.current ? ` · ${(ctxRef.current.sampleRate / 1000).toFixed(1)} kHz` : ''}` : audioState === 'suspended' ? 'Suspended — Click Test Audio or Play' : 'Ready (Click Load & Play)'}
+            </span>
+          </div>
+          <span>No sound? Check system volume / browser tab mute or click <strong>Test Audio</strong>.</span>
+        </div>
+
         {loadErr && <Note tone="warn">{loadErr}</Note>}
       </div>
 
@@ -445,6 +690,7 @@ export default function MultitrackMixLab() {
           {STEMS.map((s) => {
             const c = channels[s.id];
             const isSel = selectedId === s.id;
+            const hasEq = c.eqOn && Object.values(c.eq).some((b) => Math.abs(b.gain) >= 0.5);
             return (
               <div
                 key={s.id}
@@ -462,7 +708,8 @@ export default function MultitrackMixLab() {
 
                 {/* Status pills */}
                 <div className="mt-1.5 flex gap-1 text-[9px] font-mono">
-                  <span className={c.hpfOn ? 'text-white font-bold' : 'text-neutral-600'}>HPF</span>
+                  <span className={c.hpfOn ? 'text-emerald-400 font-bold' : 'text-neutral-600'}>HPF</span>
+                  <span className={hasEq ? 'text-sky-300 font-bold' : 'text-neutral-600'}>EQ</span>
                   <span className={c.compOn ? 'text-amber-300 font-bold' : 'text-neutral-600'}>CMP</span>
                 </div>
 
@@ -530,83 +777,255 @@ export default function MultitrackMixLab() {
         </div>
       </div>
 
-      {/* Selected Channel Processing Strip (HPF, 3-Band EQ, Compressor) */}
-      <div className="border border-white/20 bg-[#080808] p-4 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+      {/* Selected Channel Processing Strip: HPF + Visual 4-Band Parametric EQ + Detailed Compressor */}
+      <div className="border border-white/20 bg-[#080808] p-4 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
             <span className="inline-block h-3.5 w-3.5" style={{ backgroundColor: selStem.color }} />
             <span className="text-sm font-semibold uppercase tracking-[0.16em] text-white">Channel Strip · {selStem.name}</span>
           </div>
-          <span className="text-xs text-neutral-400">Click any channel’s <strong>Sel</strong> button above to shape its HPF, EQ &amp; Compression</span>
+          <span className="text-xs text-neutral-400">Select any channel above to inspect its HPF, 4-Band Parametric EQ &amp; Compressor</span>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {/* HPF */}
-          <div className="border border-white/10 bg-black p-3 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em]">High-Pass Filter</span>
-              <button
-                type="button"
-                onClick={() => updateCh(selectedId, { hpfOn: !sel.hpfOn })}
-                className={`border px-2.5 py-0.5 text-[10px] font-bold uppercase ${sel.hpfOn ? 'border-white bg-white text-black' : 'border-white/25 text-neutral-400'}`}
-              >
-                {sel.hpfOn ? 'IN' : 'OUT'}
-              </button>
+        {/* Row 1: HPF + 4-Band Parametric EQ Visual Graph */}
+        <div className="grid gap-4 lg:grid-cols-12">
+          {/* 4-Band Parametric EQ Visual + Controls */}
+          <div className="lg:col-span-8 space-y-3 border border-white/10 bg-black p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">4-Band Parametric EQ + HPF</span>
+                <button
+                  type="button"
+                  onClick={() => updateCh(selectedId, { eqOn: !sel.eqOn })}
+                  className={`border px-2.5 py-0.5 text-[10px] font-bold uppercase ${sel.eqOn ? 'border-white bg-white text-black' : 'border-white/25 text-neutral-400'}`}
+                >
+                  EQ {sel.eqOn ? 'IN' : 'OUT'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateCh(selectedId, { hpfOn: !sel.hpfOn })}
+                  className={`border px-2.5 py-0.5 text-[10px] font-bold uppercase ${sel.hpfOn ? 'border-emerald-400 bg-emerald-400 text-black' : 'border-white/25 text-neutral-400'}`}
+                >
+                  HPF {sel.hpfOn ? `IN · ${sel.hpfFreq}Hz` : 'OUT'}
+                </button>
+              </div>
+              <div className="flex items-center gap-2">
+                {selEqActive && (
+                  <button type="button" onClick={() => resetChannelEq(selectedId)} className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 hover:text-white">
+                    Flatten EQ
+                  </button>
+                )}
+              </div>
             </div>
-            <label className="label">Cutoff: {sel.hpfFreq} Hz</label>
-            <input type="range" min={40} max={300} step={10} value={sel.hpfFreq} onChange={(e) => updateCh(selectedId, { hpfFreq: Number(e.target.value) })} className="w-full accent-white" />
-            <p className="text-[11px] text-neutral-500">Use 80–120 Hz on vocals/guitars, 200+ Hz on hats/tamb, OFF on Kick &amp; Bass.</p>
+
+            {/* Live Frequency Response Curve */}
+            <ParametricEqGraph
+              hpfOn={sel.hpfOn}
+              hpfFreq={sel.hpfFreq}
+              eqOn={sel.eqOn}
+              bands={sel.eq}
+              activeBand={activeBand}
+              onSelectBand={setActiveBand}
+            />
+
+            {/* HPF Cutoff Strip */}
+            <div className="flex flex-wrap items-center gap-3 border border-white/10 bg-[#0b0b0b] px-3 py-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400 w-24">HPF Cutoff</span>
+              <input
+                type="range"
+                min={20}
+                max={400}
+                step={5}
+                value={sel.hpfFreq}
+                onChange={(e) => updateCh(selectedId, { hpfFreq: Number(e.target.value), hpfOn: true })}
+                className="flex-1 min-w-[140px] accent-emerald-400"
+              />
+              <span className="font-mono text-xs text-white w-16 text-right">{sel.hpfFreq} Hz</span>
+              <span className="text-[11px] text-neutral-500 hidden sm:inline">Vocals/Gtr 80–120 Hz · Hats 200+ Hz · OFF on Kick/Bass</span>
+            </div>
+
+            {/* 4 Parametric Band Controls */}
+            <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+              {BAND_META.map((bm) => {
+                const b = sel.eq[bm.key];
+                const isAct = activeBand === bm.key;
+                const color = BAND_COLORS[bm.key];
+                return (
+                  <div
+                    key={bm.key}
+                    onClick={() => setActiveBand(bm.key)}
+                    className={`cursor-pointer border p-2.5 space-y-2 transition ${isAct ? 'border-white bg-[#131313]' : 'border-white/10 bg-[#070707] hover:border-white/30'}`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="inline-flex h-4 w-4 items-center justify-center text-[9px] font-bold font-mono text-black" style={{ backgroundColor: color }}>
+                          {bm.num}
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-white">{bm.key.toUpperCase()}</span>
+                      </div>
+                      {bm.toggleType ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateEqBand(selectedId, bm.key, { type: b.type === bm.toggleType ? 'peaking' : bm.toggleType });
+                          }}
+                          className="border border-white/25 px-1.5 py-0.5 font-mono text-[9px] uppercase text-neutral-300 hover:border-white hover:text-white"
+                        >
+                          {b.type === 'peaking' ? 'Bell' : 'Shelf'}
+                        </button>
+                      ) : (
+                        <span className="font-mono text-[9px] uppercase text-neutral-500">Bell</span>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                        <span>Gain</span>
+                        <span className={b.gain !== 0 ? 'text-white font-semibold' : ''}>{b.gain > 0 ? `+${b.gain}` : b.gain} dB</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={-15}
+                        max={15}
+                        step={0.5}
+                        value={b.gain}
+                        onChange={(e) => updateEqBand(selectedId, bm.key, { gain: Number(e.target.value) })}
+                        className="w-full accent-white"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                        <span>Freq</span>
+                        <span className="text-neutral-200">{fmtHz(b.freq)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={bm.minHz}
+                        max={bm.maxHz}
+                        step={bm.stepHz}
+                        value={b.freq}
+                        onChange={(e) => updateEqBand(selectedId, bm.key, { freq: Number(e.target.value) })}
+                        className="w-full accent-white"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                        <span>Q (Width)</span>
+                        <span className="text-neutral-200">{b.q.toFixed(1)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0.4}
+                        max={bm.toggleType ? 6 : 8}
+                        step={0.1}
+                        value={b.q}
+                        onChange={(e) => updateEqBand(selectedId, bm.key, { q: Number(e.target.value) })}
+                        className="w-full accent-white"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* 3-Band EQ */}
-          <div className="border border-white/10 bg-black p-3 space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em]">3-Band EQ</div>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <label className="label">Low 100Hz ({sel.eqLow > 0 ? `+${sel.eqLow}` : sel.eqLow} dB)</label>
-                <input type="range" min={-12} max={12} step={1} value={sel.eqLow} onChange={(e) => updateCh(selectedId, { eqLow: Number(e.target.value) })} className="w-full accent-white" />
+          {/* Detailed Dynamics Compressor + Transfer Curve + Live GR Meter */}
+          <div className="lg:col-span-4 border border-white/10 bg-black p-3.5 space-y-3 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <Activity className="h-4 w-4 text-amber-400" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Dynamics Compressor</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => updateCh(selectedId, { compOn: !sel.compOn })}
+                  className={`border px-2.5 py-0.5 text-[10px] font-bold uppercase ${sel.compOn ? 'border-amber-400 bg-amber-400 text-black' : 'border-white/25 text-neutral-400'}`}
+                >
+                  {sel.compOn ? 'IN' : 'OUT'}
+                </button>
               </div>
-              <div>
-                <label className="label">High 8kHz ({sel.eqHigh > 0 ? `+${sel.eqHigh}` : sel.eqHigh} dB)</label>
-                <input type="range" min={-12} max={12} step={1} value={sel.eqHigh} onChange={(e) => updateCh(selectedId, { eqHigh: Number(e.target.value) })} className="w-full accent-white" />
-              </div>
-              <div>
-                <label className="label">Mid Freq ({sel.eqMidFreq} Hz)</label>
-                <input type="range" min={250} max={4000} step={50} value={sel.eqMidFreq} onChange={(e) => updateCh(selectedId, { eqMidFreq: Number(e.target.value) })} className="w-full accent-white" />
-              </div>
-              <div>
-                <label className="label">Mid Gain ({sel.eqMidGain > 0 ? `+${sel.eqMidGain}` : sel.eqMidGain} dB)</label>
-                <input type="range" min={-12} max={12} step={1} value={sel.eqMidGain} onChange={(e) => updateCh(selectedId, { eqMidGain: Number(e.target.value) })} className="w-full accent-white" />
-              </div>
-            </div>
-          </div>
 
-          {/* Compressor */}
-          <div className="border border-white/10 bg-black p-3 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em]">Compressor</span>
-              <button
-                type="button"
-                onClick={() => updateCh(selectedId, { compOn: !sel.compOn })}
-                className={`border px-2.5 py-0.5 text-[10px] font-bold uppercase ${sel.compOn ? 'border-amber-400 bg-amber-400 text-black' : 'border-white/25 text-neutral-400'}`}
-              >
-                {sel.compOn ? 'IN' : 'OUT'}
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="label">Thresh ({sel.compThresh} dB)</label>
-                <input type="range" min={-36} max={0} step={1} value={sel.compThresh} onChange={(e) => updateCh(selectedId, { compThresh: Number(e.target.value) })} className="w-full accent-white" />
+              {/* Starter Presets */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Sparkles className="h-3 w-3 text-neutral-500" />
+                {COMP_PRESETS.map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => applyCompPreset(selectedId, p)}
+                    className="border border-white/20 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neutral-300 hover:border-amber-400 hover:text-amber-300"
+                  >
+                    {p.label}
+                  </button>
+                ))}
               </div>
-              <div>
-                <label className="label">Ratio ({sel.compRatio}:1)</label>
-                <input type="range" min={1} max={10} step={1} value={sel.compRatio} onChange={(e) => updateCh(selectedId, { compRatio: Number(e.target.value) })} className="w-full accent-white" />
+
+              {/* Transfer Curve + Vertical GR Meter */}
+              <div className="flex justify-center">
+                <CompressorCurveGraph
+                  enabled={sel.compOn}
+                  threshold={sel.compThresh}
+                  ratio={sel.compRatio}
+                  knee={sel.compKnee}
+                  makeupDb={sel.compMakeup}
+                  grDb={selectedGr}
+                />
+              </div>
+
+              {/* All 6 Compressor Controls */}
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Threshold</span>
+                    <span className="text-white">{sel.compThresh} dB</span>
+                  </div>
+                  <input type="range" min={-40} max={0} step={1} value={sel.compThresh} onChange={(e) => updateCh(selectedId, { compThresh: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Ratio</span>
+                    <span className="text-white">{sel.compRatio}:1</span>
+                  </div>
+                  <input type="range" min={1} max={20} step={1} value={sel.compRatio} onChange={(e) => updateCh(selectedId, { compRatio: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Attack</span>
+                    <span className="text-white">{sel.compAttack} ms</span>
+                  </div>
+                  <input type="range" min={1} max={100} step={1} value={sel.compAttack} onChange={(e) => updateCh(selectedId, { compAttack: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Release</span>
+                    <span className="text-white">{sel.compRelease} ms</span>
+                  </div>
+                  <input type="range" min={20} max={600} step={10} value={sel.compRelease} onChange={(e) => updateCh(selectedId, { compRelease: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Knee</span>
+                    <span className="text-white">{sel.compKnee} dB</span>
+                  </div>
+                  <input type="range" min={0} max={24} step={1} value={sel.compKnee} onChange={(e) => updateCh(selectedId, { compKnee: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-mono text-[10px] text-neutral-400">
+                    <span>Makeup</span>
+                    <span className="text-white">+{sel.compMakeup} dB</span>
+                  </div>
+                  <input type="range" min={0} max={15} step={1} value={sel.compMakeup} onChange={(e) => updateCh(selectedId, { compMakeup: Number(e.target.value), compOn: true })} className="w-full accent-amber-400" />
+                </div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11px] text-neutral-400">
-              <span>Gain Reduction</span>
-              <span className="font-mono text-amber-300">-{selectedGr.toFixed(1)} dB</span>
-            </div>
+
+            <p className="border-t border-white/10 pt-2 text-[11px] text-neutral-500">
+              Live Vocal starting point: <strong>−18 dB</strong> thresh · <strong>4:1</strong> ratio · <strong>12 ms</strong> attack (keeps consonants crisp) · <strong>70 ms</strong> release · aim for 3–6 dB GR.
+            </p>
           </div>
         </div>
       </div>

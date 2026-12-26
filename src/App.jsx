@@ -9,6 +9,7 @@ import ProfileSwitcher from './components/ProfileSwitcher';
 import AdminDashboard from './components/admin/AdminDashboard';
 import GlossaryView from './components/GlossaryView';
 import MultitrackMixLab from './components/exercises/MultitrackMixLab';
+import EqHpfDynamicsLab from './components/exercises/EqHpfDynamicsLab';
 import LegalView from './components/LegalView';
 import CookieBanner, { COOKIE_KEY } from './components/CookieBanner';
 
@@ -119,7 +120,12 @@ export default function App() {
             transition={{ duration: 0.16 }}
           >
             {view.name === 'home' && <Dashboard onOpen={(moduleId, tab) => setView({ name: 'module', moduleId, tab })} />}
-            {view.name === 'mixlab' && <MultitrackMixLab />}
+            {view.name === 'mixlab' && (
+              <div className="space-y-6">
+                <MultitrackMixLab />
+                <EqHpfDynamicsLab />
+              </div>
+            )}
             {view.name === 'glossary' && <GlossaryView />}
             {view.name === 'legal' && <LegalView initialTab={view.tab} onBack={() => setView({ name: 'home' })} onResetCookies={resetCookies} />}
             {view.name === 'module' && <ModuleView moduleId={view.moduleId} initialTab={view.tab} onBack={() => setView({ name: 'home' })} onOpen={(moduleId, tab) => setView({ name: 'module', moduleId, tab })} />}

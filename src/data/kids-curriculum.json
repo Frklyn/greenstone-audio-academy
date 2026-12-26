@@ -44,7 +44,7 @@
           }
         }
       ],
-      "exercises": ["signalFlow"],
+      "exercises": ["eqHpfDynamics", "signalFlow"],
       "remedial": null,
       "staticQuestions": [
         { "id": "k1.s.ch", "q": "On the Kids Church ZED-10, which channels are used for the two vocal mics?", "options": ["M1 (Vocal 1) and M2 (Vocal 2)", "ST1 and ST2", "M3 and M4 only", "Record Out L/R"], "answer": 0, "explain": "Vocal 1 is plugged into M1 and Vocal 2 into M2.", "tags": ["kids", "zed10"] },
