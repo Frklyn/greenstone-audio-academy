@@ -384,6 +384,29 @@ const generators = {
     return qs.filter(Boolean);
   },
 
+  k1(p, r) {
+    const qs = [];
+    (p.channelList.inputs || []).forEach((i) => {
+      qs.push(mc(`k1.in:${i.name}`, `In Kids Church (ZED-10), what input/device carries "${i.name}"?`, i.device,
+        ['ZED-10 Mic In', 'ZED-10 USB Audio', 'dLive MixRack CDM64', 'Dante IO Port 1'],
+        `Kids Church patch: ${i.name} → ${i.device} (${i.type}).`, ['kids', 'zed10'], r, 'Kids ZED-10 Patch'));
+    });
+    return qs.filter(Boolean);
+  },
+  k3(_p, r) {
+    const qs = [];
+    const leds = [
+      { color: 'Green', meaning: 'Healthy battery (1 to 6+ hours remaining)' },
+      { color: 'Amber', meaning: 'Low battery (~15 to 25 minutes remaining)' },
+      { color: 'Red', meaning: 'Critical (<15 minutes — change immediately)' },
+    ];
+    leds.forEach((l) => {
+      qs.push(mc(`k3.led:${l.color}`, `On the Shure PSM900 P9RA+ bodypack, what does a ${l.color} Battery LED indicate?`, l.meaning,
+        leds.map((x) => x.meaning).concat(['RF signal muted']), `Shure PSM900 Guide: ${l.color} = ${l.meaning}.`, ['kids', 'psm900'], r, 'Shure PSM900 Guide'));
+    });
+    return qs.filter(Boolean);
+  },
+
   m14(_p, r) {
     const qs = [];
     const xlrPins = [

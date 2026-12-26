@@ -1,7 +1,9 @@
 import channelList from './greenstone-channel-list.json';
 import rackPack from './patchflow-rackpack.json';
+import kidsZed10 from './kids-zed10.json';
 
 export const GREENSTONE_PROFILE_ID = 'greenstone-dlive-c3500';
+export const KIDS_PROFILE_ID = 'greenstone-kids-zed10';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -14,8 +16,9 @@ export function buildDefaultProfiles() {
   return [
     {
       id: GREENSTONE_PROFILE_ID,
-      name: 'Allen & Heath dLive C3500 + MixRack CDM64',
-      shortName: 'dLive C3500 / CDM64',
+      section: 'auditorium',
+      name: 'Auditorium · Allen & Heath dLive C3500 + MixRack CDM64',
+      shortName: 'Auditorium · dLive C3500',
       kind: 'console',
       manufacturer: 'Allen & Heath',
       console: 'C3500',
@@ -44,6 +47,23 @@ export function buildDefaultProfiles() {
         'Patch sheet "Short stane" kept verbatim (probably "Short stand").',
         'Rack pack wiring #1 (CDM64 IN 1 ← iK42 OUT 1, ×64, XLR → speakON) looks unusual — confirm.',
       ],
+      updatedAt: now,
+    },
+    {
+      id: KIDS_PROFILE_ID,
+      section: 'kids',
+      name: 'Kids Church · Allen & Heath ZED-10 + PSM900 + Wharfedale PA',
+      shortName: 'Kids Church · ZED-10',
+      kind: 'console',
+      manufacturer: 'Allen & Heath',
+      console: 'ZED-10',
+      mixrack: 'Local Console I/O',
+      description: 'Kids Church Audio Basics training rig: Allen & Heath ZED-10, 2 Vocals (M1/M2), 1 shared Shure PSM900 IEM via Aux Out, USB Backing Track, and Mult → Wharfedale Sub linked to Top speakers.',
+      sourceDocs: ['Allen & Heath ZED-10', 'Shure PSM900 User Guide'],
+      channelList: clone(kidsZed10),
+      rackPack: { source: null, status: 'complete', racks: [], gearToPull: [], cablesNeeded: [] },
+      roles: { drummerIem: null, clickBlockedBuses: [] },
+      reviewerNotes: [],
       updatedAt: now,
     },
     {

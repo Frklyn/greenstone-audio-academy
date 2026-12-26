@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lock, CheckCircle2, AlertTriangle, ChevronRight, Target, Database, KeyRound } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { GREENSTONE_PROFILE_ID, KIDS_PROFILE_ID } from '../data/defaultProfiles';
 import { ICONS, DraftBanner, Badge, Note } from './ui';
 import { patchSheetStats, rackPackStats } from '../lib/validation';
 
@@ -130,6 +131,34 @@ export default function Dashboard({ onOpen }) {
 
   return (
     <div className="space-y-10">
+      {/* Campus Section Switcher: Auditorium vs Kids Church */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: GREENSTONE_PROFILE_ID, label: 'Auditorium', sub: 'dLive C3500 · Full 6-Week Program' },
+            { id: KIDS_PROFILE_ID, label: 'Kids Church', sub: 'ZED-10 · Audio Basics Starter' },
+          ].map((sec) => {
+            const active = profile.id === sec.id;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => store.setActiveProfile(sec.id)}
+                className={`border px-5 py-2.5 text-left transition ${
+                  active ? 'border-white bg-white text-black' : 'border-white/25 bg-black text-white hover:border-white'
+                }`}
+              >
+                <div className="text-xs font-semibold uppercase tracking-[0.2em]">{sec.label}</div>
+                <div className={`mt-0.5 text-[10px] ${active ? 'text-neutral-700' : 'text-neutral-400'}`}>{sec.sub}</div>
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+          {profile.section === 'kids' ? 'Kids Church · Audio Basics' : 'Main Auditorium'}
+        </span>
+      </div>
+
       {/* Rhema-inspired dark editorial hero band */}
       <section className="border border-white/15 bg-[#0a0a0a] p-6 text-white sm:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -199,11 +228,15 @@ export default function Dashboard({ onOpen }) {
         </Note>
       )}
 
-      {/* Core 6-Week Volunteer Roadmap */}
+      {/* Core Curriculum */}
       <section className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/15 pb-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Core Audio Curriculum</h2>
-          <span className="text-xs uppercase tracking-[0.2em] text-neutral-400">6 Weeks · {coreModules.length} Modules</span>
+          <h2 className="text-2xl font-semibold tracking-tight">
+            {profile.section === 'kids' ? 'Kids Church · Audio Basics Curriculum' : 'Core Audio Curriculum'}
+          </h2>
+          <span className="text-xs uppercase tracking-[0.2em] text-neutral-400">
+            {profile.section === 'kids' ? `${coreModules.length} Starter Modules` : `6 Weeks · ${coreModules.length} Modules`}
+          </span>
         </div>
 
         {[1, 2, 3, 4, 5, 6].map((wk) => {
@@ -240,17 +273,19 @@ export default function Dashboard({ onOpen }) {
       )}
 
       {/* Invite-Only Specialist Track */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/15 pb-3">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Invite-Only <span className="font-serif-accent italic font-normal text-neutral-300">Specialist</span> Modules
-          </h2>
-          <span className="text-xs uppercase tracking-[0.2em] text-neutral-400">Console · Dante · Tracks &amp; Ableton</span>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {inviteModules.map((m, i) => renderCard(m, i))}
-        </div>
-      </section>
+      {inviteModules.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/15 pb-3">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Invite-Only <span className="font-serif-accent italic font-normal text-neutral-300">Specialist</span> Modules
+            </h2>
+            <span className="text-xs uppercase tracking-[0.2em] text-neutral-400">Console · Dante · Tracks &amp; Ableton</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {inviteModules.map((m, i) => renderCard(m, i))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

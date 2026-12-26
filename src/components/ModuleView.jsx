@@ -7,6 +7,7 @@ import ExerciseHost from './exercises/ExerciseHost';
 import QuizRunner from './QuizRunner';
 import { EarAndWaveDiagram, Me1Diagram, DliveSystemDiagram, Vad716Diagram, SignalChainDiagram, GainMeterDiagram, PowerOrderDiagram, TroubleshootFlowDiagram } from './illustrations/HardwareDiagrams';
 import { XlrDiagram, JackDiagram, SpeakonDiagram, TurnaroundDiagram, Cat5Diagram } from './illustrations/CableDiagrams';
+import { Zed10PhotoDiagram, Psm900KidsDiagram, KidsPaChainDiagram } from './illustrations/KidsDiagrams';
 import { LessonWidget, QuickCheck } from './LessonInteractive';
 
 const DIAGRAMS = {
@@ -23,6 +24,9 @@ const DIAGRAMS = {
   speakon: SpeakonDiagram,
   turnaround: TurnaroundDiagram,
   cat5: Cat5Diagram,
+  zed10Photo: Zed10PhotoDiagram,
+  psm900Kids: Psm900KidsDiagram,
+  kidsPaChain: KidsPaChainDiagram,
 };
 
 export default function ModuleView({ moduleId, initialTab, onBack, onOpen }) {

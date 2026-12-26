@@ -1,0 +1,186 @@
+{
+  "passMark": 0.8,
+  "questionsPerQuiz": 8,
+  "modules": [
+    {
+      "id": "k1",
+      "order": 1,
+      "week": 1,
+      "title": "Audio Basics & The Allen & Heath ZED-10",
+      "icon": "SlidersHorizontal",
+      "summary": "Learn audio fundamentals hands-on with our Kids Church analog mixer: Gain, HPF, 3-Band EQ, Aux sends, PFL Listen, and Main Mix.",
+      "lessons": [
+        {
+          "id": "k1-tour",
+          "title": "Meet the Allen & Heath ZED-10 (Real Console Guide)",
+          "diagram": "zed10Photo",
+          "body": [
+            "Kids Church is the best place to master real audio engineering fundamentals because every control on the Allen & Heath ZED-10 is right in front of you — no hidden menus!",
+            "Our Kids Church channels: M1 = Vocal 1 (XLR Mic In), M2 = Vocal 2 (XLR Mic In), and USB IN = Stereo Backing Track from the laptop (controlled by PLAYBACK LEVEL and PLAYBACK TO AUX).",
+            "Follow any vertical channel strip from TOP to BOTTOM (the exact signal flow): Mic/Line Input → GAIN (preamp) → 100 Hz HPF button → 3-Band EQ (HF, swept MID, LF) → FX & AUX send knobs → PAN → Red LEVEL knob (channel volume to Main Mix) → Listen (PFL) button."
+          ],
+          "quickCheck": {
+            "q": "On the ZED-10, what is the correct signal flow down a channel strip from top to bottom?",
+            "options": ["Input → Gain → HPF → 3-Band EQ → Aux/FX Sends → Pan → Level (Main Mix)", "Level → Pan → Input → Gain", "Main Mix → Aux Out → Gain → HPF", "USB Out → 48V → Main Mix"],
+            "answer": 0,
+            "explain": "Analog mixers like the ZED-10 lay out the signal chain vertically from top (input/preamp) to bottom (channel level)."
+          }
+        },
+        {
+          "id": "k1-gain-eq",
+          "title": "Gain Staging, 100 Hz HPF & Global +48V Safety",
+          "widget": "eqBands",
+          "body": [
+            "1. Gain Staging with Listen (PFL): Press the 'Listen' button at the bottom of M1 (Vocal 1) so the L/R meter shows that mic's preamp level. Have the singer sing normally and turn the red GAIN knob until the meter hits around 0 dB (yellow LEDs flickering, never red +16 PK!).",
+            "2. Engage the 100 Hz HPF button on BOTH Vocal 1 (M1) and Vocal 2 (M2). This cuts stage rumble, handling noise, and low-end mud before it ever hits the Wharfedale sub!",
+            "3. 3-Band EQ with Swept Mid: HF (12 kHz shelf), MID (sweepable 120 Hz – 4 kHz frequency + cut/boost), and LF (80 Hz shelf). Remember: cut muddy 250–400 Hz first before boosting highs.",
+            "4. Global 48V Warning: Notice the red '48v to Mics' button on the ZED-10 is GLOBAL across all 4 mic channels (M1–M4). Leave it OFF for standard dynamic vocal mics or wireless receivers!"
+          ],
+          "quickCheck": {
+            "q": "Why should you press the HPF button on M1 (Vocal 1) and M2 (Vocal 2) on the ZED-10?",
+            "options": ["It cuts low-end rumble and mic-handling thumps below 100 Hz so vocals stay clean and don't muddy the Wharfedale sub", "It turns on the USB backing track", "It mutes the Shure PSM900 IEMs", "It enables +48V phantom power"],
+            "answer": 0,
+            "explain": "Vocals have no useful energy below 100 Hz — engaging the HPF clears up the room and sub immediately."
+          }
+        }
+      ],
+      "exercises": ["signalFlow"],
+      "remedial": null,
+      "staticQuestions": [
+        { "id": "k1.s.ch", "q": "On the Kids Church ZED-10, which channels are used for the two vocal mics?", "options": ["M1 (Vocal 1) and M2 (Vocal 2)", "ST1 and ST2", "M3 and M4 only", "Record Out L/R"], "answer": 0, "explain": "Vocal 1 is plugged into M1 and Vocal 2 into M2.", "tags": ["kids", "zed10"] },
+        { "id": "k1.s.48v", "q": "How does the '48v to Mics' phantom power switch work on the ZED-10?", "options": ["It is GLOBAL across all 4 mic inputs (M1–M4) at once", "Each channel has its own individual 48V button", "It powers the Wharfedale speakers", "It charges the PSM900 batteries"], "answer": 0, "explain": "ZED-10 has a single global 48V switch for M1–M4 — keep it OFF when using dynamic mics or wireless receivers.", "tags": ["kids", "phantom"] },
+        { "id": "k1.s.pfl", "q": "Which button at the bottom of a ZED-10 channel strip lets you check that channel's preamp level on the main meters (PFL)?", "options": ["Listen", "Record", "HPF", "48v to Mics"], "answer": 0, "explain": "Pressing 'Listen' routes the channel to the PFL/AFL meters and headphones so you can set clean gain.", "tags": ["kids", "gain"] }
+      ]
+    },
+    {
+      "id": "k2",
+      "order": 2,
+      "week": 1,
+      "title": "USB Backing Tracks & Mixing to the Room + Aux",
+      "icon": "Music",
+      "summary": "Running stereo Backing Tracks over USB into the ZED-10 and balancing PLAYBACK LEVEL (room) vs PLAYBACK TO AUX (shared IEM).",
+      "lessons": [
+        {
+          "id": "k2-usb",
+          "title": "USB Audio Playback on the ZED-10",
+          "body": [
+            "Instead of noisy headphone-jack cables, Kids Church sends Backing Tracks digitally straight from the laptop into the ZED-10's built-in USB port (look for the square USB-B port on the top right of the console).",
+            "On the laptop, make sure the audio output device is set to 'USB Audio CODEC' (with laptop volume at ~80–100% for clean signal-to-noise).",
+            "Look at the bottom-right master section of the ZED-10 — there are TWO separate knobs for the USB backing track:",
+            "• PLAYBACK LEVEL (red knob next to MAIN MIX LEVEL): Controls how loud the backing track is in the ROOM (Wharfedale PA).",
+            "• PLAYBACK TO AUX (grey knob just above Playback Level): Controls how loud the backing track is in the AUX MIX (the singers' shared Shure PSM900 IEMs!)."
+          ],
+          "quickCheck": {
+            "q": "The kids in the room can hear the USB backing track clearly, but Vocal 1 and Vocal 2 say they CANNOT hear the backing track in their in-ears. Which knob on the ZED-10 fixes this?",
+            "options": ["PLAYBACK TO AUX", "MAIN MIX LEVEL", "48v to Mics", "M1 Pan"],
+            "answer": 0,
+            "explain": "PLAYBACK LEVEL sends USB audio to the Main Mix (room), while PLAYBACK TO AUX sends USB audio to the Aux bus feeding the PSM900 IEMs."
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "k1", "lessonId": "k1-tour", "label": "Meet the Allen & Heath ZED-10" },
+      "staticQuestions": [
+        { "id": "k2.s.usbknob", "q": "Which knob on the ZED-10 controls the volume of the USB Backing Track going to the Wharfedale Main PA?", "options": ["PLAYBACK LEVEL", "PLAYBACK TO AUX", "MONITOR LEVEL", "M1 FX"], "answer": 0, "explain": "PLAYBACK LEVEL controls the USB playback level into the Main Mix.", "tags": ["kids", "usb"] },
+        { "id": "k2.s.usbaux", "q": "Why does the ZED-10 have a separate 'PLAYBACK TO AUX' knob?", "options": ["So you can adjust how loud the backing track is in the vocalists' shared IEMs independently of the room PA", "To turn on the subwoofer", "To change the PSM900 radio frequency", "To record to a USB stick"], "answer": 0, "explain": "It lets you give the vocalists plenty of backing track in their IEMs without making the room too loud.", "tags": ["kids", "usb", "monitors"] }
+      ]
+    },
+    {
+      "id": "k3",
+      "order": 3,
+      "week": 2,
+      "title": "Shared IEMs: Shure PSM900 via ZED-10 Aux",
+      "icon": "Radio",
+      "summary": "Feeding one Shure PSM900 P9T transmitter from the ZED-10 Aux Out, syncing TWO P9RA+ bodypacks to the same mix, and hearing safety.",
+      "lessons": [
+        {
+          "id": "k3-psm900",
+          "title": "ZED-10 Aux Out → Shure PSM900 (Shared by Vocal 1 & Vocal 2)",
+          "diagram": "psm900Kids",
+          "body": [
+            "In Kids Church, both Vocal 1 and Vocal 2 share ONE Shure PSM900 P9T transmitter (with two P9RA+ bodypack receivers tuned to the exact same frequency!).",
+            "1. Console Routing: Turn up the grey AUX knob on M1 (Vocal 1), M2 (Vocal 2), and PLAYBACK TO AUX, then set the master AUX MIX LEVEL knob around 0 (12 o'clock). A balanced ¼\" TRS cable runs from ZED-10 AUX OUT into the Shure P9T Rear Audio Input (L/CH1).",
+            "2. P9T Settings (from the official Shure PSM900 Guide): Set AUDIO > MODE to MONO (since ZED-10 Aux Out is a single mono mix) so both ears receive audio cleanly. Set AUDIO > INPUT sensitivity (+4 dBu Line or -10 dBV Aux) so the top two yellow LEDs flicker on average signal without hitting red CLIP.",
+            "3. Syncing TWO Bodypacks to ONE P9T (Scan & Sync): Turn P9T RF switch OFF → on Bodypack 1 press SCAN (display flashes SYNC NOW...) → align IR windows with P9T and press SYNC → now take Bodypack 2, DO NOT press Scan — simply align its IR window with the P9T and press SYNC on the P9T to send the exact same frequency to Bodypack 2! Finally, flip the P9T RF switch ON (blue RF LED lights on both packs).",
+            "4. Hearing Safety & Batteries: Always turn bodypack volume DOWN before plugging in earphones. Check the tri-color Battery LED (Green = good, Amber = 15–25 min left, Red = <15 min — change immediately!)."
+          ],
+          "quickCheck": {
+            "q": "When syncing TWO P9RA+ bodypacks to share ONE Shure P9T transmitter, what should you do for the SECOND bodypack?",
+            "options": ["Do NOT press Scan — just align its IR window to the P9T and press Sync on the P9T so both packs share the same frequency", "Press Scan on Bodypack 2 to pick a different frequency", "Unplug the antenna from the P9T", "Turn on +48V phantom power on the ZED-10"],
+            "answer": 0,
+            "explain": "Multiple bodypacks can listen to one P9T transmitter as long as they are synced to the exact same frequency!"
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "k2", "lessonId": "k2-usb", "label": "USB Audio Playback on the ZED-10" },
+      "staticQuestions": [
+        { "id": "k3.s.mode", "q": "Because the ZED-10 AUX OUT sends a single mono mix to the Shure P9T, what should AUDIO > MODE be set to on the P9T?", "options": ["MONO", "STEREO/MX", "NO SQUELCH", "CUEMODE"], "answer": 0, "explain": "Setting AUDIO > MODE to MONO ensures the single Aux input plays equally in both left and right earphones.", "tags": ["kids", "psm900", "rf"] },
+        { "id": "k3.s.rfscan", "q": "Before running a frequency SCAN on a Shure PSM900 bodypack, what position must the P9T's front-panel RF switch be in?", "options": ["OFF (muted) so the transmitter doesn't interfere with the scan", "ON at 100 mW", "Unplugged from mains power", "Locked in CueMode"], "answer": 0, "explain": "Per the Shure PSM900 guide, always turn RF OFF before scanning so the bodypack finds a truly clean open channel.", "tags": ["kids", "psm900", "rf"] },
+        { "id": "k3.s.clip", "q": "The red CLIP LED on the Shure P9T transmitter is lighting up constantly. What should you do?", "options": ["Lower AUX MIX LEVEL / P9T input level (▼) or switch AUDIO > INPUT sensitivity to +4 dBu", "Turn up M1 and M2 Gain", "Switch AUDIO > INPUT to -10 dBV", "Turn off the Wharfedale subwoofer"], "answer": 0, "explain": "Red CLIP means the P9T input is overdriven. Aim for the top two yellow LEDs flickering on average levels.", "tags": ["kids", "psm900", "gain"] },
+        { "id": "k3.s.batt", "q": "The tri-color Battery LED on a Shure P9RA+ bodypack turns RED. Roughly how much battery life is left?", "options": ["Less than 15 minutes — swap batteries immediately!", "About 4 hours", "About 2 hours", "It means the battery is fully charged"], "answer": 0, "explain": "Per the Shure PSM900 manual: Green = healthy, Amber = 15–25 min, Red = <15 min remaining.", "tags": ["kids", "psm900"] }
+      ]
+    },
+    {
+      "id": "k4",
+      "order": 4,
+      "week": 2,
+      "title": "Multicore & Wharfedale Sub-to-Top Speaker System",
+      "icon": "Speaker",
+      "summary": "Running Main Mix Out through the mult (multicore) into the Wharfedale Subwoofer and linking out to the Wharfedale Tops safely.",
+      "lessons": [
+        {
+          "id": "k4-wharfedale",
+          "title": "Main Mix → Mult → Wharfedale Sub → Linked Top Speakers",
+          "diagram": "kidsPaChain",
+          "body": [
+            "Here is the exact loudspeaker signal path in Kids Church: ZED-10 MAIN MIX OUT (L & R balanced XLRs) → Stage Mult / Multicore snake → Wharfedale Subwoofer INPUT → Wharfedale Subwoofer LINK / HIGH-PASS OUT → Wharfedale Top Speakers!",
+            "Why go into the Sub FIRST and link to the Top? The Wharfedale Sub has a built-in active crossover inside. It keeps the deep bass frequencies (below ~100 Hz) for the subwoofer and passes the clean mid/high frequencies out of its Link/High-Pass output up to the Wharfedale Tops — making kids' vocals crisp and preventing the top speakers from straining on heavy bass.",
+            "Golden Power-Up & Power-Down Rule (CRITICAL for Powered Speakers):",
+            "• POWER UP: Turn on Laptop + ZED-10 + Shure PSM900 FIRST (with MAIN MIX LEVEL turned down) → Turn on Wharfedale Subs & Tops LAST!",
+            "• POWER DOWN: Turn OFF Wharfedale Tops & Subs FIRST → then turn off ZED-10, PSM900, and Laptop!"
+          ],
+          "quickCheck": {
+            "q": "In Kids Church, why does the Main Mix audio cable go into the Wharfedale Subwoofer FIRST before linking to the Wharfedale Top speaker?",
+            "options": ["The sub's internal crossover handles the low bass and passes clean audio up to the Top speaker", "The Top speaker has no power cable", "The ZED-10 only has one output", "It sends audio back to the PSM900"],
+            "answer": 0,
+            "explain": "Daisy-chaining Sub → Top lets the subwoofer handle low frequencies while feeding a clean signal to the top cabinet."
+          }
+        }
+      ],
+      "exercises": [],
+      "remedial": { "moduleId": "k1", "lessonId": "k1-tour", "label": "Meet the Allen & Heath ZED-10" },
+      "staticQuestions": [
+        { "id": "k4.s.order", "q": "What is the exact audio path from the Kids Church ZED-10 to the room speakers?", "options": ["ZED-10 Main Mix Out → Mult (multicore) → Wharfedale Sub → Linked to Wharfedale Top", "ZED-10 Aux Out → Wharfedale Top → Mult → Sub", "Laptop Headphone Jack → Wharfedale Sub directly", "Shure PSM900 → Wharfedale Top → Sub"], "answer": 0, "explain": "Main Mix Out travels via the mult into the Wharfedale Sub first, then links out to the Wharfedale Top.", "tags": ["kids", "speakers"] },
+        { "id": "k4.s.power", "q": "After Kids Church finishes, what must you switch OFF FIRST?", "options": ["The Wharfedale Tops and Subwoofer", "The Allen & Heath ZED-10 mixer", "The laptop playing backing tracks", "The Shure PSM900 transmitter"], "answer": 0, "explain": "Always power OFF speakers/amps FIRST so console shutdown thumps never hit the speaker drivers.", "tags": ["kids", "power"] }
+      ]
+    },
+    {
+      "id": "k5",
+      "order": 5,
+      "week": 3,
+      "title": "Kids Church Line Check & Troubleshooting Lab",
+      "icon": "Wrench",
+      "summary": "Hands-on practice fixing real Kids Church Sunday issues on the ZED-10, USB backing track, shared PSM900 IEMs, and Wharfedale PA.",
+      "lessons": [
+        {
+          "id": "k5-checklist",
+          "title": "5-Minute Sunday Pre-Service Checklist (Kids Room)",
+          "body": [
+            "1. Power ON: ZED-10, Laptop (USB connected), Shure PSM900 (RF switch OFF until synced) → verify MAIN MIX LEVEL is down → Power ON Wharfedale Sub & Tops.",
+            "2. Check 48V: Confirm '48v to Mics' is OFF (unless using a condenser mic).",
+            "3. Line Check M1 & M2: Engage 100 Hz HPF on both, set Gain via Listen (PFL), check room level & shared Aux send.",
+            "4. Test USB Backing Track: Play track from laptop → verify PLAYBACK LEVEL in room AND PLAYBACK TO AUX in both singers' PSM900 bodypacks.",
+            "5. Verify Both Speakers: Confirm both the Wharfedale Sub AND the linked Wharfedale Top are passing clean audio."
+          ]
+        }
+      ],
+      "exercises": ["kidsZed10Lab"],
+      "remedial": { "moduleId": "k3", "lessonId": "k3-psm900", "label": "ZED-10 Aux Out → Shure PSM900" },
+      "staticQuestions": [
+        { "id": "k5.s.notop", "q": "During Kids Church soundcheck, the Wharfedale Subwoofer is playing bass, but the Wharfedale Top speaker is silent. What should you check first?", "options": ["The XLR Link cable from the Sub to the Top AND the Top speaker's power/volume knob", "The '48v to Mics' button on the ZED-10", "The PLAYBACK TO AUX knob", "The PSM900 bodypack batteries"], "answer": 0, "explain": "Because the Top is linked from the Sub, a loose link cable or powered-off Top will leave only the Sub playing.", "tags": ["kids", "troubleshooting", "speakers"] },
+        { "id": "k5.s.noiemrf", "q": "Both Vocal 1 and Vocal 2 have zero audio in their PSM900 earphones and the blue RF LED on both bodypacks is OFF. What is the fastest thing to check?", "options": ["Whether the RF switch on the front of the Shure P9T transmitter is turned ON", "Whether the Wharfedale Sub is plugged in", "Whether M1 HPF is pressed", "Whether the laptop USB cable is plugged in"], "answer": 0, "explain": "If the blue RF LED is off on BOTH bodypacks, the P9T isn't transmitting RF — check the front-panel RF switch and power!", "tags": ["kids", "troubleshooting", "psm900"] }
+      ]
+    }
+  ]
+}

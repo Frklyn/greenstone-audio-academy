@@ -1,0 +1,24 @@
+{
+  "source": "Greenstone Kids Church Setup",
+  "console": "ZED-10",
+  "mixrack": "Local Console I/O",
+  "colorLegend": {
+    "vox": { "label": "Vocals (blue)", "hex": "#4f86e8" },
+    "tracks": { "label": "USB Backing Track (mauve)", "hex": "#c99bb4" },
+    "output": { "label": "Aux / IEM Output (cyan)", "hex": "#22d3ee" },
+    "pa": { "label": "Main PA / Wharfedale (gold)", "hex": "#f0c330" }
+  },
+  "inputs": [
+    { "ch": 1, "name": "Vocal 1", "device": "ZED-10 Mic In", "sockets": [1], "mode": "Mono", "type": "Vocal Mic (M1)", "phantom": false, "color": "vox" },
+    { "ch": 2, "name": "Vocal 2", "device": "ZED-10 Mic In", "sockets": [2], "mode": "Mono", "type": "Vocal Mic (M2)", "phantom": false, "color": "vox" },
+    { "ch": 3, "name": "Backing Track (USB)", "device": "ZED-10 USB Audio", "sockets": [1, 2], "mode": "Stereo", "type": "USB Playback In", "phantom": false, "color": "tracks" }
+  ],
+  "outputs": [
+    { "device": "ZED-10", "socket": 1, "destType": "Main Mix Out (XLR L)", "bus": "Mult → Wharfedale Sub L → Top L", "side": "Left", "color": "pa" },
+    { "device": "ZED-10", "socket": 2, "destType": "Main Mix Out (XLR R)", "bus": "Mult → Wharfedale Sub R → Top R", "side": "Right", "color": "pa" },
+    { "device": "ZED-10", "socket": 3, "destType": "Aux Out (¼\" TRS)", "bus": "Shared IEM (Shure PSM900 P9T → Vocal 1 & 2)", "side": "Mono", "color": "output" }
+  ],
+  "directOuts": [],
+  "tieLines": [],
+  "patchSheet": { "title": "Kids Church Patch", "status": "complete", "rows": [] }
+}

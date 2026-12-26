@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { storage } from './storage';
-import { buildDefaultProfiles, GREENSTONE_PROFILE_ID } from '../data/defaultProfiles';
+import { buildDefaultProfiles, GREENSTONE_PROFILE_ID, KIDS_PROFILE_ID } from '../data/defaultProfiles';
 import curriculum from '../data/curriculum.json';
+import kidsCurriculum from '../data/kids-curriculum.json';
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
@@ -67,6 +68,13 @@ export function StoreProvider({ children }) {
     storage.load().then((s) => {
       const base = initialState();
       const merged = s ? { ...base, ...s, loginLog: s.loginLog || [], invites: { ...(s.invites || {}) }, moduleOverrides: { ...(s.moduleOverrides || {}) }, config: { ...base.config, ...s.config, adminPin: s.config?.adminPin === 'greenstone' ? DEFAULT_CONFIG.adminPin : (s.config?.adminPin || DEFAULT_CONFIG.adminPin), inviteCodes: { ...base.config.inviteCodes, ...(s.config?.inviteCodes || {}) }, ai: { ...base.config.ai, ...(s.config?.ai || {}) } }, video: { ...base.video, ...s.video } } : base;
+      // Ensure the Kids Church section profile exists even for returning localStorage users
+      if (!merged.profiles.some((p) => p.id === KIDS_PROFILE_ID)) {
+        const kidsDef = base.profiles.find((p) => p.id === KIDS_PROFILE_ID);
+        if (kidsDef) merged.profiles = [merged.profiles[0], kidsDef, ...merged.profiles.slice(1)];
+      }
+      // Ensure Auditorium profile carries section='auditorium'
+      merged.profiles = merged.profiles.map((p) => (p.id === GREENSTONE_PROFILE_ID && !p.section ? { ...p, section: 'auditorium' } : p));
       setState(merged);
       loaded.current = true;
     });
@@ -92,7 +100,8 @@ export function StoreProvider({ children }) {
     };
     const passed = (userId, profileId, moduleId) => (bestPct(userId, profileId, moduleId) ?? 0) >= state.config.passMark;
 
-    const modules = [...curriculum.modules].sort((a, b) => a.order - b.order);
+    const activeCurriculum = profile?.section === 'kids' ? kidsCurriculum : curriculum;
+    const modules = [...activeCurriculum.modules].sort((a, b) => a.order - b.order);
     const hasOverride = (userId, moduleId) =>
       !!state.moduleOverrides?.[k(userId, moduleId)] || !!state.moduleOverrides?.[k(userId, '*')];
     const hasInvite = (userId, moduleId) => {
